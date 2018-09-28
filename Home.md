@@ -8,7 +8,7 @@ If you are an advanced programmer, you'll probably learn more by looking into th
 ## Outline
 
 ### For Everyone
-1. Editing Workshop Formula Values
+1. [Editing Workshop Formulas](https://github.com/kinggath/WorkshopFramework/wiki/Editing-Workshop-Formulas)
 1. New Global Settings
 1. New Resources (and How to Make Unique Workshop Items)
 1. Make your own Production or Consumption
