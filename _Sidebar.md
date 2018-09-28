@@ -1,6 +1,7 @@
 ### [Home](https://github.com/kinggath/WorkshopFramework/wiki)
 * ### For Everyone
     * [Editing Workshop Formulas](https://github.com/kinggath/WorkshopFramework/wiki/Editing-Workshop-Formulas)
+    * [New Global Settings](https://github.com/kinggath/WorkshopFramework/wiki/New-Global-Settings)
     * [New Resources](https://github.com/kinggath/WorkshopFramework/wiki/New-Resources)
     * [Workshop Container System](https://github.com/kinggath/WorkshopFramework/wiki/Workshop-Container-System)
     * [API](https://github.com/kinggath/WorkshopFramework/wiki/API)
