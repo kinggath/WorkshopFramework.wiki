@@ -4,7 +4,7 @@ By rewriting many of the core Workshop Scripts, I was able to expose almost ever
 
 You have three ways to alter any value, in order of simplicity:
 
-**Global**- Default value that anyone can make an esp to edit that value and release as a mod with WorkshopFramework as a parent. Your change will then take effect across all settlements.    (Easy mode!)
+**Global** - Default value that anyone can make an esp to edit that value and release as a mod with WorkshopFramework as a parent. Your change will then take effect across all settlements.    (Easy mode!)
 
 **Workshop Resource** - You can [create a workshop object](https://github.com/kinggath/WorkshopFramework/wiki/New-Resources) that provides an addition or subtraction to the value. That way players can build your object to gain new bonuses (or penalties). If you've never built a workshop object, a basic explanation is included  in the [New Resources section](https://github.com/kinggath/WorkshopFramework/wiki/New-Resources).
 
