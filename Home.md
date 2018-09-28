@@ -11,9 +11,11 @@ If you are an advanced programmer, you'll probably learn more by looking into th
 1. [Editing Workshop Formulas](https://github.com/kinggath/WorkshopFramework/wiki/Editing-Workshop-Formulas)
 1. New Global Settings
 1. New Resources (and How to Make Unique Workshop Items)
-1. Make your own Production or Consumption
 1. Workshop Container System
 1. API (small amounts of code for powerful results)
+      - Custom Resources
+      - Programmed Object/NPC Placement (like Sim Settlements)
+      - Helpful Utilities
 
 ### For Programmers
 1. Development Design Guidelines
