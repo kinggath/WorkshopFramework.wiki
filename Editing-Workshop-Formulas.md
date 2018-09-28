@@ -53,3 +53,65 @@ Brand New Controls: While the above settings could have been edited by someone a
 
 
 ## List of Workshop Level Values
+
+Each of the below is available as a Global with the prefix "WSFW_Workshop_", they are also available as resources for use on new workshop objects with the prefix "WSFW_WorkshopAV_", and finally they are available as workshop reference variables - see above explanation under Settlement Level Options for using those variables.
+
+_Any marked in italics are not available as resource values._
+
+TODO: Document how each of these works in the grand scheme of things.
+
+* **minProductivity**
+* **productivityHappinessMult**
+* **maxHappinessNoFood**
+* **maxHappinessNoWater**
+* **maxHappinessNoShelter**
+* **happinessBonusFood**
+* **happinessBonusWater**
+* **happinessBonusBed**
+* **happinessBonusShelter**
+* **happinessBonusSafety**
+* **minHappinessChangePerUpdate**
+* **happinessChangeMult**
+* _minHappinessThreshold_
+* _minHappinessWarningThreshold_
+* _minHappinessClearWarningThreshold_
+* **happinessBonusChangePerUpdate**
+* **maxStoredFoodBase**
+* **maxStoredFoodPerPopulation**
+* **maxStoredWaterBase**
+* **maxStoredWaterPerPopulation**
+* **maxStoredScavengeBase**
+* **maxStoredScavengePerPopulation**
+* **brahminProductionBoost**
+* **maxProductionPerBrahmin**
+* **maxBrahminFertilizerProduction**
+* **maxStoredFertilizerBase**
+* **minVendorIncomePopulation**
+* **maxVendorIncome**
+* **vendorIncomePopulationMult**
+* **vendorIncomeBaseMult**
+* **iMaxSurplusNPCs**
+* **attractNPCDailyChance**
+* **iMaxBonusAttractChancePopulation**
+* **iBaseMaxNPCs**
+* **attractNPCHappinessMult**
+* **attackChanceBase**
+* **attackChanceResourceMult**
+* **attackChanceSafetyMult**
+* **attackChancePopulationMult**
+* **minDaysSinceLastAttack**
+* **damageDailyRepairBase**
+* **damageDailyPopulationMult**
+
+Brand New Controls: While the above settings could have been edited by someone altering the numbers in the vanilla scripts, the following controls were specifically added to the workshop scripts for this framework to expand what can be done.
+
+* **iBaseMaxBrahmin**
+* **iBaseMaxSynths**
+* **bAllowLinkedConsumption**
+* **RobotHappinessLevel**
+* **recruitmentBrahminChance**
+* **recruitmentSynthChance**
+* **recruitmentGuardChance**
+* **maxAttackStrength**
+* **maxDefenseStrength**
+* **actorDeathHappinessModifier**
