@@ -9,19 +9,19 @@ If you are an advanced programmer, you'll probably learn more by looking into th
 
 ### For Everyone
 1. [Editing Workshop Formulas](https://github.com/kinggath/WorkshopFramework/wiki/Editing-Workshop-Formulas)
-1. New Global Settings
-1. New Resources (and How to Make Unique Workshop Items)
-1. Workshop Container System
-1. API (small amounts of code for powerful results)
+1. [New Global Settings](https://github.com/kinggath/WorkshopFramework/wiki/New-Global-Settings)
+1. [New Resources (and How to Make Unique Workshop Items)](https://github.com/kinggath/WorkshopFramework/wiki/New-Resources)
+1. [Workshop Container System](https://github.com/kinggath/WorkshopFramework/wiki/Workshop-Container-System)
+1. [API (small amounts of code for powerful results)](https://github.com/kinggath/WorkshopFramework/wiki/API)
       - Custom Resources
       - Programmed Object/NPC Placement (like Sim Settlements)
       - Helpful Utilities
 
 ### For Programmers
-1. Development Design Notes
-1. Injecting or Overriding Production/Settler Creation
-1. Assignment Rule Overrides
-1. New or Improved Events 
-1. Using the Threading Engine
-1. HUDFramework Wrapper
-1. F4SE Wrapper (WIP)
+1. [Development Design Notes](https://github.com/kinggath/WorkshopFramework/wiki/Development-Design-Notes)
+1. [Injecting or Overriding Production/Settler Creation](https://github.com/kinggath/WorkshopFramework/wiki/Injecting-or-Overriding-Production-Settler-Creation)
+1. [Assignment Rule Overrides](https://github.com/kinggath/WorkshopFramework/wiki/Assignment-Rule-Overrides)
+1. [New or Improved Events](https://github.com/kinggath/WorkshopFramework/wiki/New-or-Improved-Events) 
+1. [Using the Threading Engine](https://github.com/kinggath/WorkshopFramework/wiki/Using-the-Threading-Engine)
+1. [HUDFramework Wrapper](https://github.com/kinggath/WorkshopFramework/wiki/HUDFramework-Wrapper)
+1. [F4SE Wrapper (WIP)](https://github.com/kinggath/WorkshopFramework/wiki/F4SE-Wrapper-(WIP))
