@@ -18,7 +18,7 @@ If you are an advanced programmer, you'll probably learn more by looking into th
       - Helpful Utilities
 
 ### For Programmers
-1. Development Design Guidelines
+1. Development Design Notes
 1. Injecting or Overriding Production/Settler Creation
 1. Assignment Rule Overrides
 1. New or Improved Events 
