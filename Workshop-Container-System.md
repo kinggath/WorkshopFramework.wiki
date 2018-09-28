@@ -17,9 +17,11 @@ Each of the below are keywords that will have the prefix "WSFW_ContainerType_", 
 
 Many of the keywords have “subkeywords” that will help allow redirecting workshop items into categories of sorts. For example, if the player has two workshop containers: a DrinkContainer and a NukaColaContainer, any NukaCola will be directed to the NukaColaContainer, while water and alcohol will be directed to the DrinkContainer.
 
-] Aid
-]] Drink
-
+* Aid
+* - Drink
+* --- Water
+* --- Alcohol
+* --- NukaCola
 ] AidContainerKeyword
 ]] DrinkContainerKeyword
 ]]]] WaterContainerKeyword
