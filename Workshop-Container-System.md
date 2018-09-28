@@ -19,30 +19,25 @@ Many of the keywords have “subkeywords” that will help allow redirecting wor
 
 * Aid
 * - Drink
-* --- Water
-* --- Alcohol
-* --- NukaCola
-] AidContainerKeyword
-]] DrinkContainerKeyword
-]]]] WaterContainerKeyword
-]]]] AlcoholContainerKeyword
-]]]] NukaColaContainerKeyword
-]] FoodContainerKeyword
-]] ChemContainerKeyword
-] JunkContainerKeyword
-ScrapContainerKeyword 
-ScavengeBuildingMaterialsContainerKeyword 
-ScavengeGeneralScrapContainerKeyword 
-ScavengePartsContainerKeyword
-ScavengeRareContainerKeyword 
-ComponentContainerKeyword 
-EquipmentContainerKeyword 
-ArmorContainerKeyword 
-ModContainerKeyword 
-WeaponsContainerKeyword 
-AmmoContainerKeyword 
-MiscContainerKeyword 
-NoteContainerKeyword 
-HolotapeContainerKeyword 
-FertilizerContainerKeyword 
-CapsContainerKeyword 
+* * * Water
+* * * Alcohol
+* * * NukaCola
+* - Food
+* - Chem
+* Junk
+* - Scrap
+* * * ScavengeBuildingMaterials
+* * * ScavengeGeneralScrap
+* * * ScavengeParts
+* * * ScavengeRare
+* - Component
+* Equipment
+* - Armor
+* - Mod
+* - Weapons 
+* * * Ammo
+* Misc
+* - Note
+* - Holotape
+* - Fertilizer
+* - Caps
