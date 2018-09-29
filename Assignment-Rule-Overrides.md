@@ -1,3 +1,3 @@
 # Assignment Rule Overrides
 
-Coming Soon!
+Documentation and API integration Coming Soon!
