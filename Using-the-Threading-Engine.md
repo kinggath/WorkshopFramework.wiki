@@ -1,3 +1,3 @@
 # Using the Threading Engine
 
-Will be filled out very shortly (probably in the next few hours)
+Documentation Coming Soon! (It's implemented now, see WorkshopFramework:PlaceObjectManager, WorkshopFramework:ObjectRefs:Thread_ScrapObject, and WorkshopFramework:ObjectRefs:Thread_CreateObject for some sample use implementations)
