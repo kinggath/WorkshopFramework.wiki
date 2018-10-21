@@ -4,6 +4,7 @@
     * [New Global Settings](https://github.com/kinggath/WorkshopFramework/wiki/New-Global-Settings)
     * [New Resources](https://github.com/kinggath/WorkshopFramework/wiki/New-Resources)
     * [Workshop Container System](https://github.com/kinggath/WorkshopFramework/wiki/Workshop-Container-System)
+    * [Invisible Workshop Objects](https://github.com/kinggath/WorkshopFramework/wiki/Invisible-Workshop-Objects)
     * [API](https://github.com/kinggath/WorkshopFramework/wiki/API)
 * ### For Programers
 
