@@ -12,6 +12,7 @@ If you are an advanced programmer, you'll probably learn more by looking into th
 1. [New Global Settings](https://github.com/kinggath/WorkshopFramework/wiki/New-Global-Settings)
 1. [New Resources (and How to Make Unique Workshop Items)](https://github.com/kinggath/WorkshopFramework/wiki/New-Resources)
 1. [Workshop Container System](https://github.com/kinggath/WorkshopFramework/wiki/Workshop-Container-System)
+1. [Invisible Workshop Objects](https://github.com/kinggath/WorkshopFramework/wiki/Invisible-Workshop-Objects)
 1. [API (small amounts of code for powerful results)](https://github.com/kinggath/WorkshopFramework/wiki/API)
       - Custom Resources
       - Programmed Object/NPC Placement (like Sim Settlements)
