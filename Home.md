@@ -23,6 +23,8 @@ If you are an advanced programmer, you'll probably learn more by looking into th
 1. [Injecting or Overriding Production/Settler Creation](https://github.com/kinggath/WorkshopFramework/wiki/Injecting-or-Overriding-Production-Settler-Creation)
 1. [Assignment Rule Overrides](https://github.com/kinggath/WorkshopFramework/wiki/Assignment-Rule-Overrides)
 1. [New or Improved Events](https://github.com/kinggath/WorkshopFramework/wiki/New-or-Improved-Events) 
+1. [Resource Shortage System](https://github.com/kinggath/WorkshopFramework/wiki/Resource-Shortage-System) 
+1. [Message Queue](https://github.com/kinggath/WorkshopFramework/wiki/Message-Queue) 
 1. [Using the Threading Engine](https://github.com/kinggath/WorkshopFramework/wiki/Using-the-Threading-Engine)
 1. [HUDFramework Wrapper](https://github.com/kinggath/WorkshopFramework/wiki/HUDFramework-Wrapper)
 1. [F4SE Wrapper (WIP)](https://github.com/kinggath/WorkshopFramework/wiki/F4SE-Wrapper-(WIP))
