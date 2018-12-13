@@ -23,7 +23,7 @@ If the player needs to select an option, you should NOT send it through this. Th
 To start, setup a new property or load via GetFormFromFile the WSFW_MessageManager quest, and then cast it as WorkshopFramework:MessageManager. (Note: In a future update, I'll expose this system more simply via the API using global functions). This will give you access to a series of Show functions you can route your messages through.
 
 
-ShowMessage
+**ShowMessage**
 
 This is the simplest type, it works just like the basic Message.Show() command, but has the additional benefit of accepting a Quest objective to go with it.
 
@@ -44,18 +44,17 @@ The remaining types all use special Structs as the function parameters. To use t
 
 Then create your data struct in order to use it as a parameter, example:
 
-`AliasMessage thisMessage = new AliasMessage
+`AliasMessage thisMessage = new AliasMessage`
 
-thisMessage.amMessage = MyMessage
-thisMessage.amObjectRef = SomeObjectRef
-thisMessage.amAlias = SomeRefAlias
-...
-`
+`thisMessage.amMessage = MyMessage`
+`thisMessage.amObjectRef = SomeObjectRef`
+`thisMessage.amAlias = SomeRefAlias`
+`...`
 
 Note there is also a ShowBasicMessage function which uses the same Struct format as the alias types described below, you can use this, or the ShowMessage function and they will do the same things. ShowMessage is essentially an API-like function to avoid needing to create the struct. Full API support for all of these as global functions will likely come in the next update.
 
 
-ShowAliasMessage
+**ShowAliasMessage**
 
 This will make use of the [Text Replacement system](https://www.creationkit.com/index.php?title=Text_Replacement) to work with a single Reference Alias.
 
@@ -72,7 +71,7 @@ abForceShow: This is used internally to actually display the messages regardless
 
 
 
-ShowLocationMessage
+**ShowLocationMessage**
 
 This will make use of the [Text Replacement system](https://www.creationkit.com/index.php?title=Text_Replacement) to work with a single Location Alias.
 
@@ -89,7 +88,7 @@ abForceShow: This is used internally to actually display the messages regardless
 
 
 
-ShowLocationMessage
+ShowLocationAndAliasMessage
 
 This will make use of the [Text Replacement system](https://www.creationkit.com/index.php?title=Text_Replacement) to work with a single Location Alias plus a single Reference Alias.
 
