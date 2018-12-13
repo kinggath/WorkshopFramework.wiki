@@ -12,6 +12,8 @@
     * [Injecting/Overriding Production/Settlers](https://github.com/kinggath/WorkshopFramework/wiki/Injecting-or-Overriding-Production-Settler-Creation)
     * [Assignment Rule Overrides](https://github.com/kinggath/WorkshopFramework/wiki/Assignment-Rule-Overrides)
     * [New or Improved Events](https://github.com/kinggath/WorkshopFramework/wiki/New-or-Improved-Events)
+    * [Resource Shortage System](https://github.com/kinggath/WorkshopFramework/wiki/Resource-Shortage-System) 
+    * [Message Queue](https://github.com/kinggath/WorkshopFramework/wiki/Message-Queue) 
     * [Using the Threading Engine](https://github.com/kinggath/WorkshopFramework/wiki/Using-the-Threading-Engine)
     * [HUDFramework Wrapper](https://github.com/kinggath/WorkshopFramework/wiki/HUDFramework-Wrapper)
     * [F4SE Wrapper (WIP)](https://github.com/kinggath/WorkshopFramework/wiki/F4SE-Wrapper-(WIP))
