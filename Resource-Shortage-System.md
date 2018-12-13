@@ -1,1 +1,1 @@
-Coming Soon
+Coming Soon (In the meantime, see WorkshopResourceManager quest script)
