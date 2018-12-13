@@ -88,7 +88,7 @@ abForceShow: This is used internally to actually display the messages regardless
 
 
 
-ShowLocationAndAliasMessage
+**ShowLocationAndAliasMessage**
 
 This will make use of the [Text Replacement system](https://www.creationkit.com/index.php?title=Text_Replacement) to work with a single Location Alias plus a single Reference Alias.
 
