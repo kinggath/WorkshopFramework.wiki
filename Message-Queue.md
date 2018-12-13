@@ -36,7 +36,7 @@ aiObjectiveID: The objective number to display.
 aiStageCheck: If sent, before displaying the quest objective, the quest will be checked to make sure this stage hasn't been completed. This way you can prevent Message Manager from re-displaying an Objective that is no longer relevant.
 
 
-
+**Alias Based Messages**
 
 The remaining types all use special Structs as the function parameters. To use these structs, include this line near the top of your script:
 
