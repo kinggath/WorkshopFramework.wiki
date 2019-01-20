@@ -26,5 +26,7 @@ If you are an advanced programmer, you'll probably learn more by looking into th
 1. [Resource Shortage System](https://github.com/kinggath/WorkshopFramework/wiki/Resource-Shortage-System) 
 1. [Message Queue](https://github.com/kinggath/WorkshopFramework/wiki/Message-Queue) 
 1. [Using the Threading Engine](https://github.com/kinggath/WorkshopFramework/wiki/Using-the-Threading-Engine)
+1. [Assault Manager](https://github.com/kinggath/WorkshopFramework/wiki/Assault-Manager)
+1. [Control Manager](https://github.com/kinggath/WorkshopFramework/wiki/Control-Manager)
 1. [HUDFramework Wrapper](https://github.com/kinggath/WorkshopFramework/wiki/HUDFramework-Wrapper)
 1. [F4SE Wrapper (WIP)](https://github.com/kinggath/WorkshopFramework/wiki/F4SE-Wrapper-(WIP))
