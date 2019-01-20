@@ -15,5 +15,7 @@
     * [Resource Shortage System](https://github.com/kinggath/WorkshopFramework/wiki/Resource-Shortage-System) 
     * [Message Queue](https://github.com/kinggath/WorkshopFramework/wiki/Message-Queue) 
     * [Using the Threading Engine](https://github.com/kinggath/WorkshopFramework/wiki/Using-the-Threading-Engine)
+    * [Assault Manager](https://github.com/kinggath/WorkshopFramework/wiki/Assault-Manager)
+    * [Control Manager](https://github.com/kinggath/WorkshopFramework/wiki/Control-Manager)
     * [HUDFramework Wrapper](https://github.com/kinggath/WorkshopFramework/wiki/HUDFramework-Wrapper)
     * [F4SE Wrapper (WIP)](https://github.com/kinggath/WorkshopFramework/wiki/F4SE-Wrapper-(WIP))
