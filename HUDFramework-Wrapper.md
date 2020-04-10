@@ -9,3 +9,19 @@ Finally, it tracks the registered widgets and auto scrubs any that are removed o
 See the API and HUDFrameworkManager scripts for the new functions you can use.
 
 This will likely be expanded upon massively in the future, as I have major plans for revamping all of the HUD Modules I've released so far and will be sure to include any useful code I come up to Workshop Framework.
+
+
+**Progress Meter System**
+
+Version 1.2.0 introduces a new Progress Meter System. This allows you to create and update progress meters with single lines of code, no need for any Flash work.
+
+You have 4 primary functions for this system:
+
+CreateProgressBar - Which handles creating the progress bar.
+CompleteProgressBar - Which will close the progress bar when you are finished with it.
+UpdateProgressBarPercentage - Which updates the percentage towards completion.
+UpdateProgressBarData - Which allows for updating the icon and text on a progress bar after it's been created.
+
+For full function definitions, check out the HUDFrameWorkManager script.
+
+For an example of implementation, check out the SettlementLayoutManager script which makes use of this system.
