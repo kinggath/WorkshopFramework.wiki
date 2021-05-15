@@ -1,9 +1,10 @@
+[Change Log History](https://github.com/kinggath/WorkshopFramework/wiki/Change-Log-History)
+
 # Welcome to the WorkshopFramework wiki!
 
 This will attempt to outline the new features available and give some examples for usage. It is going to be aimed at people who know who either don't know how to script, or know very little. 
 
 If you are an advanced programmer, you'll probably learn more by looking into the source as I tend to do a lot of commenting and explanations throughout my code (though reading this simple Wiki might help you understand some of my over-arching logic).
-
 
 ## Outline
 
