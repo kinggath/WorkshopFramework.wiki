@@ -1,0 +1,482 @@
+1.0.1 - Post Launch Quick Fix
+
+
+
+*   Eliminated all vanilla edits to forms. Now the only edits are to the Workshop Scripts, this should fix incompatibilities with multiple mods that were editing the WorkshopParent quest properties.
+*   Adjusted Settler injectable Actor record to inherit the Base Data and Spell List from NPCs sent to it. This will allow mods to inject named settlers and handles a corner case introduced by Far Harbor.
+*   Fixed an issue where assigning an NPC to a vanilla crop would fail to assign them to additional crops forcing you to assign each crop one at a time.
+*   Fixed an issue that could prevent items from being consumed which would negatively affect happiness.
+*   Put in a temporary fix to allow the mod Unique NPCs to work. Will add a better method for a mod like it to be injected in the future.
+
+1.0.2 - Hotfix
+
+
+
+*   Fixed an infinite loop bug found in the UFO4P code.
+
+1.0.3 - Happy Robots
+
+
+
+*   The same temporary fix used for the mod Unique NPCs, will now also apply to the mod Better Settlers.
+*   Reduced log output during production in WorkshopFramework.log to make it easier to analyze.
+*   Fixed a bug with the Food and Water detection which could result in happiness penalties.
+*   Fixed a bug in food and water production. 
+*   Fixed a bug with the Robot Happiness code, you will likely need to visit each settlement that was affected for the fix to take place. Though first try sleeping 24 hours to see if it resolves itself remotely.
+*   Fixed several issues with Interior workshops in player homes.
+*   Fixed compatibility issue with the mod Basement Living.
+
+1.0.4 - Happy People
+
+
+
+*   Fixed an issue that could cause food and water to overproduce.
+*   Restored the vanilla function signature for SetUnassignedPopulationRating and created a new version of the function for UFO4P’s alternate call.
+*   Fixed an issue with the Adjust Max NPCs by Charisma setting.
+*   WSFW should now work correctly with Northland Diggers and other mods that altered the WorkshopParent food types array.
+*   Fixed several issues that could occur with production for some players.
+    *   Note that this may result in an excessive amount of resources that were stuck in the queue suddenly appearing in your workbenches, even beyond the vanilla max storage values. Any production that was meant to occur since you installed 1.0.3, will likely have ignored the storage values and been queuing up this whole time. Enjoy the freebies!
+*   Fixed a bug with Happiness that could cause players to lose control of settlements.
+    *   In order to rectify this, you will need to either wait for a Radiant quest to help the settlement again OR you can use the new WSFW tool to Claim Settlement. It is available in MCM as well as the holotape.
+*   Added new MCM/Holotape control to disable the Lose Control of Low Happiness Settlements part of the workshop gameplay.
+
+1.0.4a
+
+
+
+*   Fixed an issue where settlements with no food or no water could have their happiness constantly climbing up and down each day.
+*   Fixed an issue with the scrap threading code so that it will correctly disconnect linked items and prevent them from becoming persistent.
+
+1.0.4b
+
+
+
+*   Added code to reset the workshops array on ResourceManager as a one time patch run. Something had caused the workshops array to be added to it twice.
+*   Added code to prevent the same workshop ending up in the array twice.
+
+1.0.4c
+
+
+
+*   Removed a debugging line that ended up causing resource calculation to fail.
+
+1.0.5 - Better Locks and Threading
+
+
+
+*   Switched to Utility.WaitMenuMode for the locking mechanism in all control quests.
+*   GetLock on all quests extended from LockableQuest now use a variable wait time. Rather than waiting 0.1 seconds, before the loop starts, a random value between 0.10 and 0.50 is assigned as the wait time, then each loop that the lock is still being held that much time will be allowed to pass. This should greatly reduce the likelihood of a quest becoming dead-locked due to an excessive number of simultaneous calls.
+*   GetLock on all quests extended from LockableQuest now have an auto-clearing lock feature after a request has lasted a certain amount of time, any extending quest may override the total wait time. The default time is currently very long (between 10 and 50 seconds - see previous change to wait time), and is not expected to be hit unless a large burst of requests come in that cause the quest to essentially become dead-locked.
+*   Added more streamlined version of the batch object creation code to the API.
+*   Thread_PlaceObject now has a bFadeIn property. When set to false, and bStartEnabled = true, the item will pop into existence - this is much faster than fading.
+*   API calls to create settlement objects will use the new bFadeIn property to ensure the items are created as quickly as possible.
+*   HUDFramework Wrapper will now return on all functions if it is not installed, rather than allowing the calls to error out.
+*   WorkshopResourceManager now uses a queue to handle resource objects built in remote settlements. Before it was using an edit lock function in the WorkshopObjectBuilt event handler - which when hit with something like a Sim Settlements City Plan or Transfer Settlements blueprint would completely lock up.
+*   Added WorkshopObjectManager quest to handle special case workshop objects that require a lot of handling. In the future, this will be used to centralize some of the things currently being handled by events on individual objects via WorkshopObjectScript - which can end up causing bursts of threaded activity which can occasionally put too heavy a load on the VM.
+*   Added WorkshopObjectScript extended script called InvisibleWorkshopObject. This allows for creating workshop objects that act as handles for something that is normally invisible, such as Animation Markers. The InvisibleWorkshopObject has a new field called ControlledObjectForm which will hold the base form of the item that should remain visible - a reference of this will be created when the InvisibleWorkshopObject is placed. The InvisibleWorkshopObject will automatically disappear when the player exits workshop mode, leaving the ControlledObject it spawns enabled.
+*   Added new Holotape/MCM option to disable the Shelter Mechanic so that you no longer receive happiness penalties from not having a roof over your beds.
+    *   The Shelter Mechanic is a system in the base game that is very buggy. For many users, this system does not correctly detect roofs and it can feel like the happiness penalty is permanent no matter where beds are.
+
+1.0.6 - Scrap Crash Prevention
+
+
+
+*   Added new argument to AssignmentRulesOverridden CustomEvent, the new 4th argument includes the last item to be assigned. This will allow handlers to decide if they want to prioritize maintaining the last requested assignment or not.
+*   Argument 0 of AssignmentRulesOverridden will now be WorkshopCaravanKeyword instead of None when the rule is for overriding caravan unassignment. Handlers will need to test casting as a keyword or a WorkshopObjectScript to determine what was overridden.
+*   Added new function UnassignActor_Private_SkipExclusionsV2, which replaces UnassignActor_Private_SkipExclusions (old version now points to the new for backwards compatibility). The new version adds a field to accept the last assigned form (either the workshopObjectScript or WorkshopCaravanKeyword), so that if an unassign exclusion is triggered, the AssignmentRulesOverridden event will have the information it needs.
+*   Thread_ScrapObject now tests objects before deleting them to ensure they don’t have the keywords/AVs that could potentially include them in the power grid.
+
+1.0.7 - “Last” Bug Squashed
+
+
+
+*   Fixed a bug where some players would stop recruiting new settlers beyond 10 at their settlements.
+*   Added a new option called “Consume Basic Resources Only”. 
+    *   This makes settlers only consume Purified Water and vanilla crop foods daily. By default, settlers are allowed to eat any type of food or water, which can lead them to consume rarer resources.
+*   Added a new option to enable/disable the Workshop Tutorial Messages.
+    *   Note that once disabled, enabling again will reset all of the tutorial messages as if you haven’t seen them yet.
+
+1.0.8 - Message Queue
+
+
+
+*   Altered functions involved with consuming workshop resources in WorkshopProductionManager. There is now a V2 of each of them that accepts an argument abCheckOnly for the sake of simply testing if enough resources exist without actually consuming them.
+*   Added GetContainerKeyword and GetContainerForItem functions for querying for the container to use based on the workshop and base item that would be involved with that container.
+*   Added ResourceShortage system.
+    *   ResourceShortages are a way for mods to report that a settlement resource is too low. This gives a centralized location for mods to check for additional needs in a settlement beyond the normal rules governing settlements (ie. Food must be higher than population, Defense must be higher than food+water, etc).
+        *   This could be used for things like reports, or dynamic systems like auto-assignment, or dynamic resource generation/construction. Ex. Sim Settlements could use this information to prioritize which plots/work objects to build first from a City Plan.
+    *   To report a shortage, call RegisterResourceShortage(WorkshopScript akWorkshopRef, ActorValue aResourceAV, Float afTargetWorkshopValue) on WorkshopResourceManager.
+        *   Note that afTargetWorkshopValue is the total value it should have for that shortage to be considered resolved. Ex. If your mod logic requires settlement food be at 40 to no longer be considered short, you would send WorkshopResourceManager.RegisterResourceShortage(someWorkshopRef, FoodAV, 40.0). 
+        *   Only the highest shortage for each AV is stored. For example, if you report a shortage of 2 food, and another mod reports a shortage of 4 food, the shortage of 4 will take priority. If a higher shortage already exists, RegisterResourceShortage will return false, otherwise it will return true. (Note it will also return false if akWorkshopRef or aResourceAV are None)
+    *   ResourceShortages will be tested after new workshop objects are built, on demand when WorkshopResourceManager.UpdateResourceShortages(WorkshopScript akWorkshopRef) is called, and daily on a timer.
+        *   The test checks for two things: Is the shortage resolved, has the shortage expired.
+            *   A shortage is resolved if the workshop’s AV matches or exceeds the amount reported as needed.
+            *   A shortage expires after 2 in-game days. This is to ensure that a shortage doesn’t become permanent if circumstances change and the mod that registered doesn’t correctly refresh the shortage. 
+                *   Registering the shortage again will refresh it. Mods should plan on re-registering shortages periodically, or reacting to the ResourceShortageExpired event in order to ensure their shortages remain relevant.
+    *   Only the largest shortage for each AV is stored.
+    *   Once a shortage is resolved a custom event (ResourceShortageResolved) will be fired with the workshop, ActorValue, and current value of that AV. Mods can register for this Event to react to the resolution.
+    *   Once a shortage expires, a custom event (ResourceShortageExpired) will be fired with the workshop, ActorValue, and current value of that AV. Mods can register for this Event to react to the expiration (perhaps by re-registering the shortage if it still exists according to the mod’s gameplay logic).
+*   ScrapObject thread will now move items deep below the world before enabling them to test for AVs to hide this from the player.
+*   Added a MessageManager quest which allows the player to control circumstances when messages show up. Many workshop messages have been routed through this system, and any mod may make use of it as well to display their own messages.
+    *   If a message is sent and the player’s settings are set to suppress that message, for example - they can arrange so messages don’t come up during combat, they will instead be queued.
+    *   Depending on the player’s settings, Queued messages will either be displayed shortly after circumstances allow them to, or when triggered to display via a holotape control.
+    *   All raid messages from the base game are routed through this system.
+*   Filled the missing script properties in the APIQuest.
+
+1.1.0 - Settlement Control
+
+
+
+*   Added new WorkshopControlManager quest.
+    *   This allows for easily assigning control of a settlement to a particular faction. This includes things like transferring ownership of turrets, removing or changing settlers, changing supply lines, capturing containers, and more.
+*   Added new AssaultManager quest.
+    *   This provides a simple method to generate custom raids and player lead assaults on settlements without having to do much quest setup to manage the details.
+    *   Works with WorkshopControlManager to offer options for these to result in faction control changing based on the results.
+*   Fixed a bug that could cause the production code to fail to cleanup certain data it no longer needs.
+*   Fixed a bug that could prevent fertilizer from being produced in settlements.
+
+1.1.1 - Assault Cleanup
+
+
+
+*   Assault quests will now correctly fail and clear out of the quest log when failure conditions are met.
+*   Attackers and Defenders that need to be killed in order to complete Assault quests will now have protected status cleared.
+*   Added bForceDefendersKillable and bForceAttackersKillable options to the Assault quests which allow for toggling the Protected status off during Assaults.
+*   Defenders during a Subdue assault, will no longer remain in the RemainingDefenders alias, which will prevent them from tracking via quest markers when a certain percentage are down.
+
+1.1.2 - More Assault Fixes
+
+
+
+*   Assault quests should now permanently change the aggression and allegiance of spawned defenders so they don’t attack settlers or animals after the assaults end.
+*   Assault quests will now automatically clear any objectives if the quest is stopped for any reason.
+
+1.1.3 - Assault Fixing Continues
+
+
+
+*   Captive, Caravan, and non-workshop NPCs will no longer be required to be defeated to complete Assaults. This should eliminate an issue where an assault could become stuck if the wrong type of NPC ended up in the list of defenders.
+*   Attackers on assaults will now be removed from the default Crime Faction for that settlement, which will fix an issue where the attackers could end up turning on the player as well.
+
+1.1.4 - WorkshopNPCScript
+
+
+
+*   Added PreventLooting script which can be added to forms to force an object to return to where it was originally or just be deleted if the player loots it. This is particularly useful for book type objects that mods are using to display information via script, but don’t want the player keeping the item.
+*   The NPC flagged as the settlement leader can now longer be made immortal during an assault unless they are a settler type.
+*   Added WorkshopNPCScript to WorkshopFramework.
+    *   Currently only makes a few small changes - will likely enhance further in a future patch.
+    *   Most useful change is that there is now a custom event on WorkshopParent called WSFW_WorkshopNPCTransfer which is triggered by WorkshopNPCScript when the player transfers an NPC between settlements. Previously there was no way to know this other than to monitor every single settler individually for its OnWorkshopNPCTransfer event.
+
+1.1.4a 
+
+
+
+*   Cleaned a wild edit on quest COMPreston.
+*   Fixed a problem with PreventLooting script.
+
+1.1.5
+
+
+
+*   Added new bForceWorkshopItemLink property to the Thread_PlaceObject. This is true by default.
+    *   This was added so that not all items have to automatically linked to the workshop if sent. 
+    *   If set to false, the created item will only be linked if it has the WorkshopObjectScript (or extended version) or if it has WorkshopResourceObject > 0. Since script type checks and av checks can only be checked after an objectreference has been created, this allows for scripts using this threading system that only need the link in these specific scenarios, to use the threading asynchronously.
+*   Added Message suppression options to the holotape, previously these had only been available via MCM.
+*   Added bApplyDrawCount and bApplyTriCount properties to Thread_PlaceObject. These are false by default.
+    *   When set to true, if the placed object have the corresponding WorkshopCurrentDraws or WorkshopCurrentTriangles AVs set, these will be applied to the workshop which will update the build limit meter.
+    *   This is disabled by default because each of these adds an additional query to the item and two more to the workshop ref, which means they are going to slow the thread. In other words, these should not be used for large batch operations.
+
+1.1.6
+
+
+
+*   Turrets will now be added to the defending faction during assaults.
+*   Turrets are now checked based on the ActorTypeTurret keyword rather than searching for a particular script. This will make the system more reliable in detecting which found objects are actually turrets.
+
+1.1.7
+
+
+
+*   Added a small loop at the quest startup phase for the library quest script “ControllerQuest” to ensure that the PlayerRef property has filled. After a lot of testing, it was determined that properties can fail to load on startup if too many things are referencing them. This while loop will ensure none of these controller quests fail their expected operations due to missing properties.
+*   Improved Enter/Exit settlement detection so it will be more responsive and less likely to fire false positives.
+*   ResourceManager will now call RecalculateWorkshopResources on the workshop instead of manually adding the values if the location is loaded when ApplyObjectSettlementResources is called. This will ensure the resources are updated without double-counting things.
+*   Fixed a bug in the HUDFramework wrapper code that would result in the SendCustomMessage function to fail.
+*   Assaults will now correctly clean up NPCs that were spawned as attackers and defenders after the assault quest has been shut down.
+*   Attackers and Defenders spawned by assaults should no longer be hostile towards domestic animals.
+*   Altered Assault factions slightly to prevent attacking defenders to cause the player to become permanently hostile with all NPCs living at that settlement.
+*   Added new AV WSFW_Safety.
+    *   By default, the game treats the Safety value on unowned workshops as 0. Which ends up causing things like happiness calculations to be incorrect. Even manually setting Safety to another value is ignored.
+    *   WSFW_Safety value be automatically updated whenever Safety is updated on a workbench, and whenever GetValue(Safety) or GetBaseValue(Safety) is called on a workbench WSFW_Safety value will be returned if the workbench is unowned. The same treatment has been applied to ModValue, SetValue, RepairValue, and DamageValue.
+
+1.1.8
+
+
+
+*   Added new AV called WSFW_PowerRequired, this is a resource type so it will be auto-applied to the workbench. This will allow mods to call GetBaseValue(WSFW_PowerRequired) to determine the total power needs in a settlement.
+*   Fixed a bug where removed workshop objects would not have their stats updated correctly in the pipboy until after you returned to the settlement.
+*   Improved detection of settlement enter/exit to help the PlayerEnteredSettlement and PlayerExitedSettlement events fire more accurately.
+
+1.1.9
+
+
+
+*   Added new field to AssaultSettlement script: bAutoShutdownQuest.
+    *   This defaults to true and triggers the timer that shuts down the quest 10 seconds after completion conditions are reached.
+    *   This allows other scripts to stop the auto-shutdown (they will be responsible for handling the shutdown), which is useful when large amounts of processing needs to be done before surviving NPCs are restored from bleedout in a subdue raid.
+*   The code that was mentioned in the 1.1.8 build to improve detection of settlement exit/enter events is now actually in place.
+*   MasterQuest library script will now clear the PreviousLocation or LatestLocation alias if the corresponding location is None. This should happen in wilderness cells which might not have a location record associated with them.
+
+1.1.10
+
+
+
+*   WSFW_WorkshopNPC is now flagged as protected. Previously this was set up to inherit the protected flag from the leveled character list, but that appears to be bugged at the engine level.
+*   Changed the myFurnitureMarkerRefs to a property so that extended scripts can access it.
+*   Fixed a bug with the Assault Settlement system that could cause an assault quest to get stuck under certain circumstances.
+    *   Any currently stuck assaults should resolve themselves shortly after this patch is installed.
+*   Defend quests now have a map marker that will show up when the player is more than 2000 units away from the settlement’s center.
+*   Incorporated workshop script changes from UFO4P 2.1.0.
+*   Now compatible with the following settler altering mods: Unique NPCs, Better Settlers, Spawnable Unique Settlers, Orphans of the Commonwealth, Lots More Settlers and Enemies, Beautiful Female Settlers.
+    *   If you have an additional mod that alters the Settlers leveled list that is not listed here, please message me and I will ensure compatibility for a future update.
+
+1.1.11 (global version 25)
+
+
+
+*   “New Settlers A Plus Overhaul Vanilla” added to compatibility list.
+*   Fixed a bug that would prevent akPositionRelativeTo argument in CreateObjectImmediately function from the API from working correctly.
+*   Added new function to the NPCManager quest called GetSettlerForm which can be used to get the ActorBase record a settlement should use for generating settlers based on all game rules WSFW is managing.
+*   Added new utility function: WorkshopFramework:UtilityFunctions.CheckForPlugin which allows for calling Game.IsPluginInstalled and automatically also checking for esl/esm versions of a plugin.
+*   Added new globals that are set to 1 if certain plugins are installed. Currently these are configured for all 6 DLC. 
+    *   This was done to make it easier to place a Condition on various things based on the availability of certain plugins.
+    *   In the future, this list may be expanded to include community mods and Creation Club content.
+*   Added new utility function: WorkshopFramework:UtilityFunctions.CleanFormListRecursively which will clear out any missing entries in a formlist and also recurse through any sub-formlists and clean them as well.
+*   Added new Workshop Menu Manager which handles registration of workshop menus and automatically cleans any broken workshop menus when the game is loaded.
+    *   No need for uninstall chems ever again.
+    *   Any mod using Workshop Framework as a master can duplicate the WSFW_MenuInjectionTemplate quest and fill out the script property to inject their new menus safely.
+
+1.2.0 (global version 26)
+
+
+
+*   Added Manage alternate activation option to settlement workbenches.
+    *   This brings up a menu with additional options to handle things in that settlement.
+    *   Settlement Layout: This brings up the Settlement Layout system menu (see below for description).
+    *   Scrap Settlement: This will scrap all items linked to the settlement on the WorkshopItemKeyword (effectively, anything the player built, as well as any vanilla resource type objects such as assignables and workbenches).
+    *   This alternate activation can be disabled in the MCM Menu and the Workshop Framework Controls Holotape.
+*   Added new Settlement Layout system for importing/exporting settlement designs.
+    *   Allows for exporting settlement designs to a log file which can be converted online to a mod that can be shared with others for import. https://www.simsettlements.com/layoutcreator.php
+    *   Import can be used on PC and Xbox.
+    *   Export is PC only and requires F4SE, and Papyrus logging to be enabled.
+    *   This system is available by choosing the new Manage alternate activation option on settlement workbenches.
+    *   This system can also be accessed by standing in a settlement and using the Manage Workshop Menu option from MCM > Workshop Framework > Tools, or in the Workshop Framework Controls Holotape under Tools.
+    *   Layouts can be refreshed once applied from the same menu. Doing so will rebuild all items from the layout.
+    *   Layouts support scrap profiles to allow for targeted scrapping of items.
+    *   Built in support for Sim Settlements version 4.2.5 or higher.
+    *   Web Tool can convert Workshop Framework exports to Transfer Settlements Blueprints for use with that system.
+    *   Web Tool supports Transfer Settlements Blueprints as well as Workshop Framework exports. 
+    *   Layouts do not enforce mod requirements, but instead warn the player of missing mods before they choose to use a layout. This allows for using layouts with missing mods to get the layout’s items that are installed.
+*   Altered MCM Menu and Holotape to better organize the options available.
+*   Added Max Threads control for adjusting the available thread counts WSFW’s threading engine will make available.
+*   Added new Progress Bar system which allows easily displaying progress bars for anything without needing to do any Flash work.
+    *   Interfaces with HUDFramework automatically.
+    *   Allows sending a label for the progress meter, as well as a small flash (swf) file to act as the icon (display size is very small, approximately 30 x 30; supports animated swfs so long as they are set to autoplay)..
+*   When F4SE is installed, any objects Workshop Framework is used to scrap will have attached wires cleaned up for as well.
+*   Scrapping handled by WSFW will now correctly call OnWorkshopObjectDestroyed as a function to any workshop objects. This will not actually trigger the event, but will run the corresponding code defined on those items to ensure they clean up extra pieces.
+
+1.2.0a (global version 27)
+
+
+
+*   Fixed Max Threads setting in the MCM config file.
+*   Added Max Threads controls to the holotape.
+*   Fixed a bug where F4SE was not being detected fast enough for some quests.
+*   Added settler mod “Facials” (despite the name, it’s not a porn mod…) to the exception list for settler overrides.
+
+1.2.0d (global version 28)
+
+
+
+*   Thread runners will now clear their lock and attempt to process the queue on game start to ensure they are never locked out by uninstalled mods that had used the threading engine.
+
+2.0.0 (global version 29)
+
+
+
+*   Added new UIManager quest. This will be used for things related to user interaction, specifically useful framework code for common things that need to be done in mods.
+    *   UIManager can dynamically present a barter window as a select screen to allow the player to choose from a large number of options. This is useful for dynamic menus or when multiple simultaneous selections need to be made. This functionality is available in multiple forms, each resulting in a Custom Event being fired after the player has finished letting the calling mod know it can retrieve the selection. To make use of this system, see the functions with BarterSelectMenu in the name for usage, and define a catch for event “BarterSelectMenu_SelectionMade” which is called in the function ProcessBarterSelection.
+    *   UIManager also has a function “ShowSettlementBarterSelectMenu”, which accepts an optional argument to override the vendor name, and another to exclude an array of settlements. This will display all settlements the player has installed as a barter select menu. Once they finish selecting settlements, the custom event Settlement_SelectionMade will be fired returning a callback ID, number of selected settlements and an entry for each selected settlement, up to a max of 126.
+*   PlaceObjectManager now includes code for creating grids of objects via CreateObjectGrid. When the function is called, a callback ID will be returned. When all creation is complete, a custom event “GridCreated” will be fired with the callback ID for reference.
+*   SettlementLayoutManager now fires an event called ExportStarting, any script may call PreExportHold to tell WorkshopFramework to delay the export, once the caller is done with preparation, it should call PreExportHold(true) to release the hold. This will give mods that need it time to do any background work before an export occurs.
+    *   To prevent a mod from breaking the user experience, If any hold lasts more than 30 seconds, the exporter will ignore all holds and continue.
+*   Added ClaimAllSettlements code to MainQuest script, this unlocks all fast travel points and claims ownership of all settlements. Ideal for setting up test saves or for people who want to get straight to settlement building in a fresh save.
+    *   This can be accessed from the Tools section of MCM/Holotape.
+*   Added a new set of story manager quests called FetchLocationData. These can be used to grab location refs for a location. Currently they just support MapMarker but can easily be expanded to grab additional common location refs.
+*   Added GetMapMarker function to the WSFW_API script, this leverages the FetchLocationData story events to grab a map marker from a single function call.
+*   Added UpdatePowerUpPhaseStatus function to SettlementLayoutManager, this allows external calls to flag the power up phase as incomplete so that corresponding programatic calls to refresh the layout will correctly re-run the power.
+*   Layout Refresh now delays the build phase until after scrapping is complete, this should reduce the amount of time the threading engine stays at max capacity.
+*   Added new DoorManager quest. This will allow the player to enable auto closing/opening doors.
+    *   This system is disabled by default and can be turned on in the MCM/Holotape settings.
+    *   Once enabled, each time a settlement is visited, all settlement doors will be registered in the system, and any workshop built doors will be added as they are built.
+    *   Options are available to auto open and close doors on workshop mode enter/exit.
+*   Added new library script called ProtectedObjectRef. This is an extension of the LockableObjectRef which extends ObjectReference.
+    *   Using this as a base for an object overrides the default Disable and Delete functions adding in a boolean check before they will successfully run the native behavior. The intention of this is to prevent scripts from other mods accidentally disabling or deleting important data.
+    *   These booleans can be set to true by first calling AllowDisable and Allow Delete to enable the usage of Disable and Delete, respectively.
+*   Added WorkshopFramework:ObjectRefs:RealInventoryDisplay script. These allow for configuring a series of RealInventoryDisplayPoint objects for showing inventory from the settlement’s vendor containers.
+    *   RealInventoryDisplayNodes allows for defining the points at the nif level whereas RealInventoryDisplayData allows for defining the points in relative 3d coordinates.
+    *   RealInventoryDisplayPoint objects are simple activators with the WorkshopFramework:ObjectRefs:RealInventoryDisplayPoint  script attached. It accepts one property which is a formlist of all eligible items that can be displayed at that point.
+    *   Whenever the player purchases items that are displayed, they will be removed from display and new ones will take their place if the vendor has additional eligible objects for sale.
+*   Added quest to hook into the new Canary Save File Monitor mod for monitoring for save file data loss.
+*   Fixed a bug where immediately after installing Workshop Framework until the next time the save was loaded, settlers could be spawned as rad roaches.
+*   Fixed a bug that could prevent Workshop Framework from detecting HUDFramework if the two were not installed at the same time initially.
+*   Threading engine will now check for stuck threads during game load to ensure none of the threads becomes permanently backed up.
+*   Added WorkshopFramework:Library:ObjectRefs:ExportExtraData script for easily adding extra data to objects without having to do any explicit coding.
+*   Placing objects with the InvisibleWorkshopObject script attached will now correctly evaluate whether the player is in workshop mode when placed via scripts rather than by the player.
+*   Rewrote large portions of all of the Workshop related scripts to support the possibility of NPCs without the WorkshopNPCScript applied being recruited into the settler system. This will allow for dynamic support for all NPCs to become settlers. The goal is not for WorkshopFramework to add such gameplay, only to make it possible for other mods to achieve without vanilla edits.
+    *   This was done after determining that none of the gameplay mechanics at engine level required the script, and that everything was controlled by keywords, actor values, and other systems that could be run without the WorkshopNPCScript.
+*   Greatly expanded the WorkshopFramework:WorkshopFunctions API. This now includes tons of alternate versions of functions from various workshop scripts, as well as new utility functions to handle common tasks.
+    *   These can be used to reduce load on the WorkshopParentScript, which currently sees the vast majority of traffic in the system and can cause a bottleneck.
+    *   These also provide alternate signatures for many functions to expand control and eliminate the WorkshopNPCScript requirement many functions have.
+*   The default settler AI packages will now only be applied when an NPC is first added to a settlement, and will not be reapplied when they are transferred to a different settlement.
+    *   This opens up the possibility of mods using the WorkshopFramework:WorkshopFunctions api to remove the default settler AI packages stamp, and apply their own to settlers.
+*   Minutemen workshop count will now correctly include outposts and vassals controlled by the Minutemen through mods such as Conqueror.
+*   Added WorkshopFramework:ObjectRefs:ClutteredItem script. This allows for establishing positions and formlists of items to be randomly attached to an object when it is spawned, and even re-randomize again whenever the player arrives in the settlement.
+*   Added WorkshopFramework:ObjectRefs:DisplayRack script. This allows for creating dynamic display racks for any number of items by defining position and object type data to tell the object where to put those items. These items will then be attached to the object in such a way that they will move with the rack in workshop mode, and can be looted again by the player.
+
+2.0.1 (global version 30)
+
+
+
+*   Fixed a bug that could prevent certain startup and location change code from running correctly on quests with multiple scripts attached.
+*   Added functions for sending events from WorkshopParent: SendWorkshopActorAssignedToWorkEvent, SendWorkshopActorCaravanAssignEvent, SendWorkshopActorUnassignedEvent.
+*   NPCManager quest will now relay assignments that are sent via the WorkshopFunctions API to WorkshopParent.
+*   WorkshopParent will now send the WorkshopActorAssignedToWorkEvent when an NPC is assigned to a bed as well.
+*   Settlers that are secretly Synths will now be accounted for by the assault system.
+*   Fixed a bug that could allow settlers to be auto-assigned to too much food or defense.
+*   Fixed a bug that prevented settlers from being correctly marked with food/defense assignment numbers when assigned manually.
+
+2.0.2 (global version 31)
+
+
+
+*   Added several missing return statements in various functions. (Thank you EyeDeck!)
+*   Fixed a bug that could cause the number of settlers to report incorrectly. This issue would exist in the Unofficial Patch as well and has been reported to their team. (Thank you EyeDeck!)
+*   Fixed a bug with workshop consumption related to scrap where it would consume entire junk items rather than first scrapping them to get components. This would not have impacted any known mods yet.
+
+2.0.3 (global version 32)
+
+
+
+*   Marked WorkshopParent as a mandatory property on WorkshopNPCScript to ensure mod authors notice this field, as several mechanics break if this is not configured.
+*   Fixed a bug that could cause some settlements to fail to correctly establish initial population counts. This could result in Preston failing to give The First Step quest. 
+    *   This bug was only introduced in 2.0.2 and would only affect games started from the New Game screen. 
+*   NPCManager.CreateNPC will now automatically spawn at the spawn point if the workshop is sent as the akSpawnAtRef argument.
+*   WorkshopAddActor event will now fire for all newly added NPCs to a settlement. Previously it would only fire for unique NPCs.
+*   Fixed a bug that would prevent the game from correctly auto-assigning an NPC to their max amount of food/defense worth of objects.
+*   Fixed a bug where after an NPC that was a farmer or guard is unassigned to those objects they will always require manual individual assignment to each of those objects if attempting to reassign them to that object type later. 
+
+2.0.4 (global version 33)
+
+
+
+*   Removed obsolete FixSettlerCount calls as this issue should no longer be a problem as of 2.0.2.
+*   Fixed a bug with the threaded version of ScrapObject which could result in the item not being correctly scrapped.
+*   Settlement Layout objects should no longer be created at the player’s feet, or in the workshop workbench.
+*   Fixed a bug that would prevent custom AssignActor functions from being called.
+*   Added Build Limit controls to the Manage settlement menu. (thank you pra!)
+
+2.0.5
+
+
+
+*   Recompiled all scripts
+
+2.0.6 (global version 34)
+
+
+
+*   Fixed a bug where NPCs removed from the workshop system could end up with the workshop factions still applied.
+*   Custom Vendor data will now be updated if re-registered with the same ID.
+*   Improved dynamic barter select system code.
+
+2.0.7 (global version 35)
+
+
+
+*   Invisible Workshop Object scripts will now call the OnRelease event code on any objects they control when UpdateDisplay is called so that any spawned object can be scripted to react to the event.
+*   Fixed a bug that could cause an NPC to be assigned to food or defense objects in addition to their other assignment.
+*   Fixed a bug that could cause an NPC to be assigned to more and more food/defense objects each time the player returned to a settlement.
+*   Fixed a vanilla game bug where creature workshop NPCs that got into a “wander-loop” in their sandbox package could never break free when transferred to a different settlement, so they would stay in the previous one forever.
+
+2.0.8 (global version 36)
+
+
+
+*   Vendor factions for custom vendors will now default to the MiscVendorFaction if no other is defined to ensure they have dialogue even if the mod author failed to define one.
+*   Changed a utility function (WorkshopFunctions.GetPlayerOwnedSettlements) that fetches all player owned settlements to account for misconfigured mod added settlements that were incorrectly flagged as OwnedByPlayer in the script properties.
+*   Added ProduceItemsArray function to WorkshopProductionManager to allow for bulk production in a settlement workbench.
+*   UIManager’s Barter Menu system now have several additional optional parameters to increase functionality. Each of the original calls were maintained to ensure backward compatibility and the new parameters were added to a function of the same name with V2 at the end. For example, ShowCachedBarterSelectMenu should now be called as ShowCachedBarterSelectMenuV2.
+    *   Formlist aStartBarterSelectedFormlist: This accepts a formlist with all of the entries that should start as selected options.
+    *   Bool abVendorSideEqualsChoice: This reverses the selection so that the vendor side represents the items the player is choosing instead of the player side.
+    *   Bool abUsingReferences: This flag should be set to true if the items you are sending are unique ObjectReferences instead of just forms.
+*   Added “AndWait” versions of the Barter Menu system which allow for simpler use cases that don’t require monitoring for events.
+*   Added Message Selector system, which allows presenting the player with a Message Box that has Next, Previous, Select, More Info, and Cancel buttons. This can be found in the UIManager quest - there are two versions: ShowMessageSelectorMenu and ShowMessageSelectorMenuFormlist.
+*   Added bEnablePlayerComments field to WorkshopObjectScript. This will allow some workshop items to prevent the player commenting about the item needing power or assignment when the player uses it themselves.
+*   Added new TaskManager system. This allows for setting up threads that run their code after a timer, and can be set to have that timer and code repeat X number of times.
+*   Added new StoryEventManager system. This allows for centralizing calls for SendStoryEventAndWait, so that the event manager can handle multiple quests that are set up under the same conditions in the Story Manager for redundancy. It will also ensure that if multiple of the exact same request are made, only one Story Event Quest needs to run.
+    *   Making use of this requires the actual quests that are rigged up to run in the StoryManager use the WorkshopFramework:Library:StoryEventQuest as their extends.
+*   Adjusted the way the DoorManager quest works slightly to allow doors that are not part of the workshop system, but appear in settlements to be controlled. To take advantage of this in your mod, add the keyword LinkTerminalDoor to your door, if it is within a settlement bounds and the player has the Door Management enabled it will be used with the system.
+
+2.0.9 (global version 37)
+
+
+
+*   Fixed a bug with the inverted Barter Menu system which would prevent all references from being detected as selected by the player.
+*   Fixed a bug that was causing a large amount of script log spam from the DoorManager.
+*   UIManager “AndWait” barter menu functions now correctly support all arguments.
+*   Modified threaded object scrapping to do all of the necessary work without needing to go through a locking function in WorkshopParent. This will dramatically reduce the script lock backups caused by large numbers of scrapping operations handled by WorkshopFramework’s threading system.
+*   Added MCM/Holotape tool “Reset HUD Widgets”, which will tell HUDFramework to reload all HUD widgets that were routed through Workshop Framework’s HUDFrameworkManager wrapper layer.
+    *   This will resolve errors where certain HUDFramework powered HUD elements seem to get stuck visually.
+*   Siren’s will now be turned off after the power-up sequence from a Settlement Layout.
+
+2.0.10 (global version 38)
+
+
+
+*   Fixed a bug with the inverted Barter Menu system which would result in some options being ignored.
+*   Removed several “Identical to Master” records which were causing overrides to Unofficial Patch changes.
+*   Fixed a bug that would cause Unique settlers to frequently avoid their assigned objects and instead just sandbox randomly throughout the settlement.
+*   Fixed a bug that could cause NPCs to remain assigned to furniture markers for objects that had been scrapped or assigned to someone else. This will not fix previous cases of this, but should prevent it from happening in the future.
+
+2.0.11 (global version 39)
+
+
+
+*   Added a new property to the WorldObject struct called fExtraDataFlag, this can be used by any system making use of this structure to store additional information.
+*   Settlement Layouts now make use of iExtraDataFlag and a value of 1 will tell it to not link the item as a WorkshopItemKeyword settlement object, and instead will only link them on LinkCustom10 for the sake of being able to retrieve them in the future. 
+    *   There are various use-cases where this can be helpful, and should only be used by advanced users who understand the impact of not linking an object to a settlement on WorkshopItemKeyword.
+
+2.0.12 (global version 40)
+
+
+
+*   Added support for Location KeywordData checks through the utility functions.
+*   Fixed a bug that was causing the update to workshop build limit from script placed items to use the draw data instead of the triangle count.
+*   Added new setting Cap Settlers By Bed Count, which will only allow as many settlers to appear as beds exist. Note that this setting does not increase the default limit max, so building more beds does not bypass things like the Charisma tie-in from the base game.
+    *   [Sim Settlements Players] Residential plots that are unbuilt do not have beds, so this setting will not work well with them, but SS1 and SS2 also have their own recruitment systems that will generally override this anyway.
+*   Vendor produced caps now correctly use the leveled list WorkshopProduceVendorIncome allowing other mods, such as Horizon, to impact this without needing a patch.
+*   Fixed a bug in the utility function GenerateRandomizedIntegerRangeArray which would cause it to return an ordered array instead of a randomized one.
+
+2.0.12a
+
+
+
+*   Fixed a bug in the utility function GenerateRandomizedIntegerRangeArray which would cause it to not return anything if the range was a single number, when instead, it should have just returned an array with that number.
+
+2.0.13  (global version 41)
+
+
+
+*   Changed the scrap threading code to do an additional check to try and identify powered items that may have been in the grid.
+*   NPCManager.GetSettlerForm will now confirm that the leveled list injector setup the initial settler records, if not, it will return the default vanilla settler record. This will avoid an issue where before WSFW finished initialization, if it was asked to spawn a settler, it could spawn rad roaches instead.
