@@ -476,7 +476,11 @@
 
 2.0.13  (global version 41)
 
-
-
 *   Changed the scrap threading code to do an additional check to try and identify powered items that may have been in the grid.
 *   NPCManager.GetSettlerForm will now confirm that the leveled list injector setup the initial settler records, if not, it will return the default vanilla settler record. This will avoid an issue where before WSFW finished initialization, if it was asked to spawn a settler, it could spawn rad roaches instead.
+
+2.0.14  (global version 42)
+
+*   Altered UtilityFunctions.Mod to use the % operator.
+*   Added HexDigit and IntToHex functions to UtilityFunctions script. 
+*   On load of this patch, all vendor container arrays will be cleaned up of duplicates that may have been created for some players due to a bug in Sim Settlements 2.
