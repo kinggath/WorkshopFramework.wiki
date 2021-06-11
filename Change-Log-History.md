@@ -484,3 +484,13 @@
 *   Altered UtilityFunctions.Mod to use the % operator.
 *   Added HexDigit and IntToHex functions to UtilityFunctions script. 
 *   On load of this patch, all vendor container arrays will be cleaned up of duplicates that may have been created for some players due to a bug in Sim Settlements 2.
+
+
+2.0.15  (global version 43)
+
+*   Fixed a bug with UIManager.ShowMessageSelectorMenuFormlistAndWait that would cause it to fail.
+*   UIManager.ShowMessageSelectorMenuAndWait and UIManager.ShowMessageSelectorMenuFormlistAndWait can now correctly accept ObjectReferences as the aMessageTitleNameHolder argument.
+*   Fixed a bug that could prevent a scrap profile from being collected properly during a Settlement Layout export.
+*   Fixed a bug when using UIManager’s barter menu system with object references.
+*   UIManager’s message and barter menu functions now have an extra parameter available, by using the new V2 or V3 versions of those functions, which will make UIManager hold the call to the function in a loop if another call is still being resolved. This acts as a sort of virtual queue so multiple requests can be made to the system before the previous one has finished, it will simply wait until the previous call is finished before presenting the menu to the player.
+
