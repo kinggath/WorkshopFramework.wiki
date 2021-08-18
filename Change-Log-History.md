@@ -494,3 +494,11 @@
 *   Fixed a bug when using UIManager’s barter menu system with object references.
 *   UIManager’s message and barter menu functions now have an extra parameter available, by using the new V2 or V3 versions of those functions, which will make UIManager hold the call to the function in a loop if another call is still being resolved. This acts as a sort of virtual queue so multiple requests can be made to the system before the previous one has finished, it will simply wait until the previous call is finished before presenting the menu to the player.
 
+
+2.0.16  (global version 44)
+
+*   NPCs that are completely removed as settlers should no longer be flagged as part of that settlement’s faction. This should prevent an issue where NPCs that turn on the player, such as some main quest companions, will no longer aggro the entire settlement - so long as the NPC is correctly removed from the settlement first.
+*   myMapMarker property on WorkshopScript is now exposed so it can be set in the CK. -- This will allow for filling it for settlement’s where the game fails to find the marker on its own, which can happen with certain settlement configurations.
+*   WorkshopParent will no longer overwrite the myMapMarker property on workshop’s if the game failed to find the map marker.
+*   Updated FetchLocationData quests, which were used for some API functions, to use the StoryEventQuest management system that was added several patches ago.
+*   Added new API function: GetLocationCenter which accepts a location, and an optional boolean to accept the map marker if the location center could not be found. This will return the reference for a location with the LocationCenterMarker RefType.
