@@ -502,3 +502,23 @@
 *   WorkshopParent will no longer overwrite the myMapMarker property on workshop’s if the game failed to find the map marker.
 *   Updated FetchLocationData quests, which were used for some API functions, to use the StoryEventQuest management system that was added several patches ago.
 *   Added new API function: GetLocationCenter which accepts a location, and an optional boolean to accept the map marker if the location center could not be found. This will return the reference for a location with the LocationCenterMarker RefType.
+
+
+
+2.0.17 (global version 45)
+
+*   Added LockableWorkshopObjectScript and ProtectedWorkshopObjectScript to the WSFW library of scripts. The former allows for a workshopobjectscript that has locking functions to help prevent race conditions, the latter extends the former and protects the form from deletion by other scripts.
+*   Fixed a bug in UIManager.ShowFormlistBarterSelectMenuV3 that would cause all unselected items to be returned to the player instead of disposing them.
+Added RestartTimer functionality to the task system, this can also be used to change the time on a timer.
+*   Extended the set of Filter by Keyword function set by adding FilterByKeywordArray variations that will filter by a match of one or all keywords in the array depending on the abAnyMatch parameter.
+*   Added UnregisterMenu function to WorkshopMenuManager, which will safely remove a registered entry to the workshop menus.
+*   [F4SE Users] Workshop Framework now has code to repair/reset the power grid. 
+*   By default, WSFW automatically repairs/resets corrupt power power grids when entering a settlement. These options can be turned off in MCM or the Workshop Framework Controls holotape.
+*   Note that when a power grid is repaired or reset, it will prevent the game from crashing due to corrupt power grid nodes, but some of those grids will need to be refreshed to make the power work again visually - such as lights being on. To do this, either rewire something on the grid, or pick up an item in the grid and put it down again.
+*   [F4SE Users] MCM and the Workshop Framework Controls holotape have a new section under Tools: Power Grid Tools. This offers four options: 
+*   Repair Power Grid: This will analyze the local power grid and attempt to remove any invalid nodes so that the power grid functions once more.
+*   Reset Power Grid: This removes the local power grid, ensuring all corruptions are eliminated.
+*   Scan Power Grid: This will dump the details of the power grid to wsfw_identifier log inside of the Documents\My Games\Fallout4\F4SE\ folder.
+*   Force Transmit Power: This will attempt to cause all power involved items to transfer power, triggering animations - this can be useful after running a layout or Sim Settlements City Plan where some of the items failed to power up correctly.
+*   MCM and the Workshop Framework Controls holotape now have an option to disable auto-showing invisible objects.
+*   Fixed a bug that could cause settlement layouts placement and exporting to stop working after several exports were done in a single save.
