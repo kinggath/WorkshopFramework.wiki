@@ -522,3 +522,11 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Force Transmit Power: This will attempt to cause all power involved items to transfer power, triggering animations - this can be useful after running a layout or Sim Settlements City Plan where some of the items failed to power up correctly.
 *   MCM and the Workshop Framework Controls holotape now have an option to disable auto-showing invisible objects.
 *   Fixed a bug that could cause settlement layouts placement and exporting to stop working after several exports were done in a single save.
+
+
+2.0.18 (Global version 46)
+
+*   Made slight adjustment to auto-repair power grid code to ensure the entire cell is loaded before the code is run, which should reduce the likelihood of false positives.
+*   Power Grid Auto-Destroy and Auto-Repair are now disabled by default. 
+*     This system is designed to prevent corrupt power grids from causing crashes, and can be turned on for most players. For some players, it is destroying power grids that don’t appear to be corrupt in-game, despite what the code is reporting.
+*   Fixed a bug that prevented the Workshop Framework settlement vendor injection from functioning correctly. This fix is not retroactive and will only impact settlements the player acquires after this patch.
