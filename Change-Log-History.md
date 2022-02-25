@@ -530,3 +530,25 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Power Grid Auto-Destroy and Auto-Repair are now disabled by default. 
 *     This system is designed to prevent corrupt power grids from causing crashes, and can be turned on for most players. For some players, it is destroying power grids that don’t appear to be corrupt in-game, despite what the code is reporting.
 *   Fixed a bug that prevented the Workshop Framework settlement vendor injection from functioning correctly. This fix is not retroactive and will only impact settlements the player acquires after this patch.
+
+2.0.18a (global version 47)
+
+*   Some calculations will now be bypassed for settlements with the WorkshopHideHappinessBarAV set, which is used to mark player home workshops (mods that convert these to normal settlements will already have removed this value, thus ignoring this change). This will save a bit of processing time on those settlements from daily update scripts.
+
+
+2.0.19 (Global version 48)
+
+*   Added new Remote Settlement Recovery tool to the WSFW holotape and the MCM menu. This adds a menu for remotely affecting settlements in various ways. *     Currently includes:
+- Reset Location: This is an emergency tool that removes all items in the settlement. The goal is to attempt to fix a crashing settlement location.
+- [F4SE Users] Scan Power Grid: This will attempt to scan and log the power grid, searching for corruptions.
+- [F4SE Users] Repair Power Grid: This will attempt to scan and repair the power grid.
+- [F4SE Users] Destroy Power Grid: This will destroy the power grid. This is meant as an emergency tool if the repair fails. After destroying the grid, players will need to manually rewire and pick up/place down powered items to restore a working grid.
+
+
+2.0.20 (global version 49)
+
+*   UIManager now supports Messages as a viable naming forms when using the ShowMessageSelectorMenu system.
+*   Added ShowMessageSelectorMenuFormlistAndWaitV3, this adds an additional field to the signature: aiStartingIndex, which allows for starting the message loop at a particular index. 
+*   Fixed a bug in the workshop consumption code that would cause all calls to use resources from the settlement’s caravan network, even if the consumption call explicitly requested to use local resources only. This would only have impacted mods calling the ConsumeFromWorkshop functions.
+*   Fixed a bug that would cause settlement vendor injection through Workshop Framework to not correctly reset every 48 hours alongside the default vendor wares.
+*   Added new script to library called SimpleInjectionManager. This can be used to inject items from a formlist into a leveled item.
