@@ -552,3 +552,10 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Fixed a bug in the workshop consumption code that would cause all calls to use resources from the settlement’s caravan network, even if the consumption call explicitly requested to use local resources only. This would only have impacted mods calling the ConsumeFromWorkshop functions.
 *   Fixed a bug that would cause settlement vendor injection through Workshop Framework to not correctly reset every 48 hours alongside the default vendor wares.
 *   Added new script to library called SimpleInjectionManager. This can be used to inject items from a formlist into a leveled item.
+
+
+2.0.21 (global version 50)
+
+*   Added boolean to the RecalculateWorkshopResources function to prevent it from running again while a previous call was running.
+*   RecalculateWorkshopResources function will now reset the WorkshopItemKeyword link for all settlers. This will fix an issue that can occur with Provisioners or radiant kidnapped settlers where they end up not counting towards the population any longer and can become unassigned from their beds or other work objects.
+*   Fixed a vanilla bug that would prevent turning off a Settlement Recruitment Beacon from actually changing the transmission of the radio signal.
