@@ -559,3 +559,9 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Added boolean to the RecalculateWorkshopResources function to prevent it from running again while a previous call was running.
 *   RecalculateWorkshopResources function will now reset the WorkshopItemKeyword link for all settlers. This will fix an issue that can occur with Provisioners or radiant kidnapped settlers where they end up not counting towards the population any longer and can become unassigned from their beds or other work objects.
 *   Fixed a vanilla bug that would prevent turning off a Settlement Recruitment Beacon from actually changing the transmission of the radio signal.
+
+
+2.0.22 (global version 51)
+
+*   Added function FauxPowerWorkshopItem to WorkshopFunctions utility script which will make workshop object self-powered.
+*   Added an MCM hotkey option to start workshop mode. Unlike the vanilla game’s button to start the workshop, you won’t have to hold down the button, just press it once.
