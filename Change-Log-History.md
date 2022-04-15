@@ -565,3 +565,18 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 
 *   Added function FauxPowerWorkshopItem to WorkshopFunctions utility script which will make workshop object self-powered.
 *   Added an MCM hotkey option to start workshop mode. Unlike the vanilla game’s button to start the workshop, you won’t have to hold down the button, just press it once.
+
+
+2.1.0 (global version 53)
+
+*   Added ShowSettlementBarterSelectMenuV2 to UIManager, which adds an additional parameter for telling which settlements to show as pre-selected.
+*   Added several sanity checks to avoid log spam in the MainQuest script when a settlement isn’t detected as the current workshop.
+*   Fixed a bug with auto closing doors feature that would cause the NPC and Player versions of the settings to act in reverse of what the player set.
+*   Fixed a bug that would prevent more than 128 doors found in a settlement from working with the Auto Close Door feature.
+*   Fresh Facials and Orphans of the Commonwealth removed from the list of mods to disable injection for. Both of these mods now have patches available to work with the WSFW injection system.
+*   Added ShowCachedBarterSelectMenuV4, ShowFormlistBarterSelectMenuV4, ShowBarterSelectMenuV4, ShowFormlistBarterSelectMenuAndWaitV3, ShowCachedBarterSelectMenuAndWaitV3, and ShowBarterSelectMenuAndWaitV3 functions to UIManager. These versions break up the the previous abUsingReferences parameter into 3 separate ones, giving more flexibility to how the system can be used.
+--- abAvailableOptionItemsAreReferences: Which means the options the player to choose from should be treated as references.
+--- abStartBarterSelectedFormlistAreReferences: Which means the forms sent in the aStartBarterSelectedFormlist should be treated as references.
+--- abStoreResultsAsReferences: Which means that references should be returned in aStoreResultsIn rather than base forms. This option only matters when abAvailableOptionItemsAreReferences is true, as otherwise there are no references to return.
+*   UIManager will now mark new references it creates for the barter menu system as stolen if the calling function requested stolen only. This should resolve an issue with using selectable references and stolen only options together.
+*   Overhauled the way UIManager’s barter menus work to use individual vendors for each combination of filtering. Previously, the system relied on reconfiguring a specific vendor to match the setting, but certain combinations of settings could cause the vendor’s barter config to get stuck until the save was reloaded.
