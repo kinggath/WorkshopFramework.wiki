@@ -580,3 +580,23 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *  --- abStoreResultsAsReferences: Which means that references should be returned in aStoreResultsIn rather than base forms. This option only matters when abAvailableOptionItemsAreReferences is true, as otherwise there are no references to return.
 *   UIManager will now mark new references it creates for the barter menu system as stolen if the calling function requested stolen only. This should resolve an issue with using selectable references and stolen only options together.
 *   Overhauled the way UIManager’s barter menus work to use individual vendors for each combination of filtering. Previously, the system relied on reconfiguring a specific vendor to match the setting, but certain combinations of settings could cause the vendor’s barter config to get stuck until the save was reloaded.
+
+2.1.2 (global version 54)
+
+*   [F4SE Users] Workshop Framework now includes a copy of PowerGridTools.dll with permission from registrator2000 which adds some new functions that enhance portions of Workshop Framework’s power tools.
+*   [F4SE Users] Destroy Power Grid and Repair Power Grid will now flag a settlement for rewiring and warn the player when this is needed.
+*   [F4SE Users] Workshop Framework can now automatically regenerate the power grid for a settlement, including recreating all wires. This will be automatically offered when arriving in a settlement which was detected to have an unrepairable power grid. It can also be accessed from the new Power Tools section of the settlement workbench’s Manage menu.
+*   [F4SE Users] Power Grid Auto-Destroy and Auto-Repair are once again enabled by default on new saves. This change was made due to the aforementioned improvements to the power grid toolset.
+*   Added Power Tools section to the workbench’s Manage menu. This grants access to the following tools:
+*   --- [F4SE Users] Auto-Wire Settlement: This will attempt to automatically wire up all settlement objects that can receive wires based on the closest connectable object, placing all of them in a complete network.
+*   --- [F4SE Users] Rebuild Power Grid and Wiring: This will recreate all existing wiring and retransmit power across the settlement, regenerating a fresh set of grids. This can be used after a call to Destroy Power Grid to completely recover a settlement’s power grids to what they were before the corruption occurred.
+*   --- Convert Settlement To Faux Powered: This will find all powered items and eliminate the need for power so the items effectively power themselves.
+*   --- [F4SE Users] Repair Power Grid: This will check for power grid corruption and attempt to repair it.
+*   --- [F4SE Users] Destroy Power Grid: This will completely eliminate the power grid and is an emergency option to deal with unrepairable corruption.
+*   --- [F4SE Users] Destroy All Wires: This will destroy all the wires built in the settlement.
+*   Added Settlement Ownership option to the workbench’s Manage menu. This will offer to claim or unclaim the current settlement. 
+*   Reorganized the workshop’s Manage menu to be alphabetical.
+*   Progress Bars will now detect if Sim Settlements 2 is installed and adjust their position to the right slightly to avoid overlapping with the default Resource Panel.
+*   Added script “WorkshopFramework:ObjectRefs:InteriorWorkshopRoomboundHelper” which mod authors can use to solve a problem where items built in interior settlements with Roombounds end up invisible.
+*   Door Manager will now correctly unpersist scrapped or deleted doors that are found in a settlement.
+*   Added SetupAttackersV2 and SetupDefendersV2 to AssaultManager to allow for setting up the assault system to spawn multiple types of NPC as attackers and defenders, respectively.
