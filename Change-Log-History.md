@@ -581,7 +581,7 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   UIManager will now mark new references it creates for the barter menu system as stolen if the calling function requested stolen only. This should resolve an issue with using selectable references and stolen only options together.
 *   Overhauled the way UIManager’s barter menus work to use individual vendors for each combination of filtering. Previously, the system relied on reconfiguring a specific vendor to match the setting, but certain combinations of settings could cause the vendor’s barter config to get stuck until the save was reloaded.
 
-2.1.2 (global version 54)
+2.2.0 (global version 54)
 
 *   [F4SE Users] Workshop Framework now includes a copy of PowerGridTools.dll with permission from registrator2000 which adds some new functions that enhance portions of Workshop Framework’s power tools.
 *   [F4SE Users] Destroy Power Grid and Repair Power Grid will now flag a settlement for rewiring and warn the player when this is needed.
@@ -600,3 +600,12 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Added script “WorkshopFramework:ObjectRefs:InteriorWorkshopRoomboundHelper” which mod authors can use to solve a problem where items built in interior settlements with Roombounds end up invisible.
 *   Door Manager will now correctly unpersist scrapped or deleted doors that are found in a settlement.
 *   Added SetupAttackersV2 and SetupDefendersV2 to AssaultManager to allow for setting up the assault system to spawn multiple types of NPC as attackers and defenders, respectively.
+
+2.2.1 (global version 54)
+
+*   Added several form types used by the base game for marker and control objects to a list of unscrappable items so that the layout code will not accidentally destroy things it shouldn’t - such as build areas or collision planes.
+*   Modified Thread_ScrapObject code to try and eliminate an issue where layout’s placed while the player is outside of the settlement could sometimes end up in the wrong cell.
+*   Added Cleanup Misplaced Items tool to MCM/Holotape Tools section. This will attempt to find and remove any layout (or Sim Settlements 2 City Plan) items that were placed in the wrong cell.
+*   Fixed a bug with UIManager’s ShowBarterSelectMenu and ShowFormlistBarterSelectMenu systems which would cause them to ignore many of the parameters.
+*   Fixed a bug with UIManager barter select systems that could result in extra items being added to one side or the other.
+*   Added WSFW_AIToggle_AssaultAttackers and WSFW_AIToggle_AssaultDefenders globals, which mods can use to toggle the AI packages from the assault system on and off.
