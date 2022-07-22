@@ -609,3 +609,19 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Fixed a bug with UIManager’s ShowBarterSelectMenu and ShowFormlistBarterSelectMenu systems which would cause them to ignore many of the parameters.
 *   Fixed a bug with UIManager barter select systems that could result in extra items being added to one side or the other.
 *   Added WSFW_AIToggle_AssaultAttackers and WSFW_AIToggle_AssaultDefenders globals, which mods can use to toggle the AI packages from the assault system on and off.
+
+2.2.2 (global version 56)
+
+*Fixed a bug in the Task Manager system that would cause a task that failed to complete its execution code to continue to run again.
+*Added option to Task code “bCountFailedIterations”, which allows a task to not count failed runs towards its max iteration count. This defaults to true to maintain existing expected behavior.
+*Fixed a bug with the “WorkshopFunctions.OpenKeywordFilteredWorkshopSettlementMenuEx” function that would prevent it from showing any results if akIncludeFilterKeywords was sent as an empty array.
+*Auto-assign will now be skipped on settlements with the vanilla keyword IgnoreAccuracyBonusInUI applied. This will allow for mods to disable autoassign on individual settlements.
+*Added several loop breaks to UIManager’s systems to ensure an infinite loop couldn’t be caused due to terminated scripts.
+*Added ShowBarterSelectMenuV5, ShowFormlistBarterSelectMenuV5, ShowBarterSelectMenuAndWaitV4, and ShowFormlistBarterSelectMenuAndWaitV5 which add a new boolean: abDestroyNonCachedBarterSelectReferences. Setting this to true will cause unselected references that were sent to the barter select system to be disposed of when caching isn’t used. Otherwise, these items will be returned to the player for the calling function to handle.
+UIManager now uses its own log file “WSFW_UI”.
+*Thread_PlaceObject now confirms kSpawnAt was set by the caller, and if not, defaults to the player.
+*Thread_PlaceObject will now use kPositionRelativeTo as the worldspace target if one is not set.
+*Workshop Framework will now test the 4 major Workshop Scripts to see if any is being overwritten by another mod. If so, a warning will pop up.
+*Fixed a bug that would cause total power required in a settlement to be miscalculated when processed remotely.
+*Released a new companion mod called Workshop Framework Script Override (this is just an optional file on Nexus). This is a fake esp mod with all of the vanilla workshop scripts Workshop Framework depends on included and is meant to be put at the bottom of load orders for players who are unable to determine the conflicting mod causing the pop-up warning mentioned above.
+
