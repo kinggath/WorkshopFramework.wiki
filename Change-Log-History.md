@@ -625,3 +625,15 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Fixed a bug that would cause total power required in a settlement to be miscalculated when processed remotely.
 *   Released a new companion mod called Workshop Framework Script Override (this is just an optional file on Nexus). This is a fake esp mod with all of the vanilla workshop scripts Workshop Framework depends on included and is meant to be put at the bottom of load orders for players who are unable to determine the conflicting mod causing the pop-up warning mentioned above.
 
+2.2.3 (global version 57)
+
+*   If Workshop Mode is force started in order to safely run power for a layout, it will now immediately close out again instead of forcing the player to exit.
+*   Fixed a bug that would cause bed auto-assignment to occur when a settler was spawned or transferred to a settlement, even if auto assign beds was disabled.
+*   Increasing the build limit on a settlement that previously had its build limit set to an invalid value will first restore it to the default max value before attempting to increase it. This will resolve bugs caused by mods that attempt to bypass the build limit by setting it to -1.
+*   Settlement workbenches with the vanilla keyword “IgnoreAccuracyBonusInUI” will no longer be claimed by the Claim Settlement functions. This can allow mod added settlements with special functionality that to avoid problems that might occur when claimed in the traditional sense - for example, Sim Settlements 2 HQ workshops.
+*   Doubled the number of items the power tools can now support in a settlement, up to 1024 wires and 2048 powered items.
+*   Removed a fix from 2.2.1 that may have been the source of NPCs being temporarily unassigned from the settlement for brief periods.
+*   Added new tool to the holotape/MCM: Reset Settler Links. This will attempt to correct an issue where NPCs living at a settlement are not being counted correctly.
+*   --There is a rare issue where things can be linked to the workbench, but are not correctly returned when calls to GetWorkshopResourceObjects are made. This tool temporarily breaks and resets the WorkshopItemKeyword links from settlers to the workbench.
+*   Fixed a bug after Assault quests where defending NPCs could end up stuck in a bleed out state.
+*   Added GetWorkshopHomeMarker function to WorkshopFunctions script.
