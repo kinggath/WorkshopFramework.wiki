@@ -637,3 +637,10 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   --There is a rare issue where things can be linked to the workbench, but are not correctly returned when calls to GetWorkshopResourceObjects are made. This tool temporarily breaks and resets the WorkshopItemKeyword links from settlers to the workbench.
 *   Fixed a bug after Assault quests where defending NPCs could end up stuck in a bleed out state.
 *   Added GetWorkshopHomeMarker function to WorkshopFunctions script.
+
+2.2.5 (Global version 58)
+
+*   Removed an unnecessary edit to the quest record WorkshopParent, which will prevent a mod conflict with UFO4P.
+*   Fixed a bug that would cause WorkshopAddActor events to be lacking the iOldWorkshopID parameter.
+*   Fixed a bug that would cause settler recruitment to be much slower than the base game rate.
+*   When settlers are set to be defenders in Assaults, this will now include unique settlers as well, without the mod managing the assault needing to specify them manually.
