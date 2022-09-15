@@ -638,7 +638,7 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Fixed a bug after Assault quests where defending NPCs could end up stuck in a bleed out state.
 *   Added GetWorkshopHomeMarker function to WorkshopFunctions script.
 
-2.2.5 (Global version 58)
+2.2.4 (Global version 58)
 
 *   Removed an unnecessary edit to the quest record WorkshopParent, which will prevent a mod conflict with UFO4P.
 *   Fixed a bug that would cause WorkshopAddActor events to be lacking the iOldWorkshopID parameter.
