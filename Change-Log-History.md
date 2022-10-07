@@ -644,3 +644,15 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Fixed a bug that would cause WorkshopAddActor events to be lacking the iOldWorkshopID parameter.
 *   Fixed a bug that would cause settler recruitment to be much slower than the base game rate.
 *   When settlers are set to be defenders in Assaults, this will now include unique settlers as well, without the mod managing the assault needing to specify them manually.
+
+2.3.0 (Global version 59)
+
+*   Added new Persistence system. This code will ensure all resource providing and power grid related items are persisted. This will help alleviate, if not eliminate several vanilla game issues: Resource values jumping around when the player is out of distance from certain cells in the settlement- for example items built on one end of Spectacle Island while the player is on the other; Form IDs for object references in the power grid being reused and thus causing grid corruption; and will make the “4294 resource bug” displayed in pipboy workshops screen less likely to occur.
+*   --The cost of this is the game will use slightly more memory. As such this option can be disabled in the Framework Controls section of the holotape/MCM, the option is called “Persist Workshop Resources”.
+*   --Existing saves will need to visit each settlement once to trigger this system in order to experience the full benefit. Players should walk around the perimeter of extremely large settlements such as Spectacle Island, or those expanded via border expanding mods such as Annex the Commonwealth or All Settlements Extended.
+*   Modified the WSFW additions to WorkshopRecalculateResources, separating them out to their own function call that is only triggered off of a timer called by the original WorkshopRecalculateResources function. This should eliminate an issue where many rapid fire calls by workshop created could items could become backed up by calls to WorkshopRecalculateResoures, as the WSFW additions were much slower than the vanilla call alone.
+*   Renamed formlist WSFW_VanillaBuildableCrops to WSFW_BasicConsumptionLimiter_Food to better reflect what its being used for.
+*   Added new formlist WSFW_BasicConsumptionLimiter_Water. This new formlist is used instead of “PurifiedWater” directly when the Basic Consumption option is turned on. This will allow mod authors to inject other things to count towards fulfilling thirst needs of settlers.
+*   Added new IsJob function to WorkshopObjectScript. This is used in the assignment code for multi-resource objects to fix a bug where NPCs assigned to things like Sim Settlements plots as their bed could end up unassigned because the Workshop scripts treat that assignment as a job, even though it’s more akin to a bed.
+*   --The idea is for other mods to override the IsJob function if their assigned object is not meant to replace assignment to crops and guard posts.
+*   Fixed an issue with the base game where settlers being given commands in workshop mode would report being assigned to everything in the settlement.
