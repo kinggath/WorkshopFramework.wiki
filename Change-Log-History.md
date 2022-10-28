@@ -656,3 +656,15 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Added new IsJob function to WorkshopObjectScript. This is used in the assignment code for multi-resource objects to fix a bug where NPCs assigned to things like Sim Settlements plots as their bed could end up unassigned because the Workshop scripts treat that assignment as a job, even though it’s more akin to a bed.
 *   --The idea is for other mods to override the IsJob function if their assigned object is not meant to replace assignment to crops and guard posts.
 *   Fixed an issue with the base game where settlers being given commands in workshop mode would report being assigned to everything in the settlement.
+
+2.3.1 (Global version 60)
+
+*   Added custom vault boy icon for the Assault system.
+*   Layouts should now be able to spawn spotlights without the player needing to allow actors to be spawned.
+*   Fixed a bug where auto-wiring in a settlement with all powerable items in the settlement at the same z-position would fail.
+*   Fixed a bug that could prevent some items from being used in the calculations of the auto-wiring system.
+*   Fixed a bug that could cause a large amount of log spam if the UIManager’s barter select system was used in a particular way.
+*   Fixed happiness calculation to correctly use additional safety needs system.
+*   Fixed a bug with the persistence system that could cause a large amount of log spam.
+*   Workshop Framework Script Override optional file is now an esl flagged esp.
+*   Fixed a bug with the persistence system that would prevent it from unpersisting items if the player decided to turn it off later.
