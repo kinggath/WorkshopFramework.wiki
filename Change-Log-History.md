@@ -668,3 +668,12 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Fixed a bug with the persistence system that could cause a large amount of log spam.
 *   Workshop Framework Script Override optional file is now an esl flagged esp.
 *   Fixed a bug with the persistence system that would prevent it from unpersisting items if the player decided to turn it off later.
+
+2.3.2 (Global version 61)
+
+*   Added ShowRefCollectionBarterSelectMenu and ShowRefCollectionBarterSelectMenuAndWait functions to UIManager which will handle barter selection with a set of references held in a Reference Alias Collection.
+*   UIManager will now drop item references used by the Barter Select Menu systems when there is no cache container, and abDestroyNonCachedBarterSelectReferences is false. The assumption being that the player wouldn’t have deposited reference items as their default inventory will all be non-ref forms only, so if any references were left they were those cached by other systems but maybe weren’t stored in a container. This will provide an option for systems where the cache is stored in a RefCollection rather than a container.
+*   -- Previously these items would be returned to the player, which would have been confusing to the player and likely resulted in them selling or stashing the items and breaking the cache they were from.
+*   Modified Consts in AssaultSettlement to be autoReadOnly properties instead which will make extending AssaultSettlement easier.
+*   GetNearestWorkshop will now filter out objects with WorkshopKeyword keyword but that don’t have the WorkshopRefType. This was done to filter out non-standard workbenches that aren’t part of the WorkshopParent registered array.
+*   Added GetWorkshopLocation function to UtilityFunctions. This will fetch the current location from a workshop if the myLocation property isn’t set for some reason.
