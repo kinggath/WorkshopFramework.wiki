@@ -677,3 +677,12 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Modified Consts in AssaultSettlement to be autoReadOnly properties instead which will make extending AssaultSettlement easier.
 *   GetNearestWorkshop will now filter out objects with WorkshopKeyword keyword but that don’t have the WorkshopRefType. This was done to filter out non-standard workbenches that aren’t part of the WorkshopParent registered array.
 *   Added GetWorkshopLocation function to UtilityFunctions. This will fetch the current location from a workshop if the myLocation property isn’t set for some reason.
+
+2.3.3 (Global version 62)
+
+*   Added StopAssault function to AssaultManager to provide an easy interface for safely shutting down assaults.
+*   Added SetupSpawnedAttacker and SetupSpawnedDefender functions to AssaultSettlement. This was done to make it easier for external systems to spawn their own attackers or defenders and still have them work using the same automated rules as spawned NPCs created by AssaultSettlement itself.
+*   Added StartingAttackers and StartingDefenders ref collections to the assault scripts/quests. Previously, the only way to determine the starting attackers and defenders was to check the PlayerAllies/Enemies collections.
+*   The power grid repair system, including the automatic version, is now capable of repairing all power grids. Previously, some power grid corruptions couldn’t be repaired and the grid would be destroyed when this occurred.
+*   --The destroy option is still in place as an option in case there are corner cases our updated code doesn’t account for.
+
