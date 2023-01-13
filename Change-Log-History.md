@@ -686,3 +686,13 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   The power grid repair system, including the automatic version, is now capable of repairing all power grids. Previously, some power grid corruptions couldn’t be repaired and the grid would be destroyed when this occurred.
 *   --The destroy option is still in place as an option in case there are corner cases our updated code doesn’t account for.
 
+2.3.4 (Global version 63)
+
+*   Added new events to AssaultManager: AssaultAttackersDown and AssaultDefendersDown.
+*   Added SetupOptionsV3 to AssaultManager which adds the additional argument abAutoCompleteAssaultWhenOneSideIsDown. When this argument is false, assaults will no longer auto fail/succeed after all enemies/allies are down. This will allow mods to manually determine when an assault fails/succeeds by calling the ForceComplete function on the assault or on AssaultManager.
+*   Modified code that triggers the “PlayerEnteredSettlement” event to try and reduce the likelihood of it firing when the player is actually leaving the settlement. (This can occur if the player is hanging out near the edge of a settlement and triggers multiple events in quick succession)
+*   Fixed an assault system bug that could sometimes result in the player being set as the enemy of their allies during the assault.
+*   Added TryToAutoResolveAssault function to AssaultSettlement, this will allow other mods to extend and override the requirements for auto resolving an assault.
+*   Defending NPCs during an assault should now keep their weapons out and act alert as soon as the attackers start moving, rather than waiting for them to be engaged.
+*   Added new function to UtilityFunctions script: Safe_RemoveItem. This functions identically to the base function RemoveItem, except that when transferring items to another container it will safely handle the fact that AddItem only works with up to 65535 items at a time and so will transfer them in chunks of 65535.
+*   Added new function to UtilityFunctions script: Safe_RemoveAllItems. This functions similarly to the base function RemoveAllItems, except that it uses Safe_RemoveItem to move each item in lots of 65535 to avoid surplus of a particular item over 65535 from being lost.
