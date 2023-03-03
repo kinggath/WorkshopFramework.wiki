@@ -696,3 +696,22 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Defending NPCs during an assault should now keep their weapons out and act alert as soon as the attackers start moving, rather than waiting for them to be engaged.
 *   Added new function to UtilityFunctions script: Safe_RemoveItem. This functions identically to the base function RemoveItem, except that when transferring items to another container it will safely handle the fact that AddItem only works with up to 65535 items at a time and so will transfer them in chunks of 65535.
 *   Added new function to UtilityFunctions script: Safe_RemoveAllItems. This functions similarly to the base function RemoveAllItems, except that it uses Safe_RemoveItem to move each item in lots of 65535 to avoid surplus of a particular item over 65535 from being lost.
+
+
+2.3.5 (Global version 64)
+
+*   Assault system will now clear crime faction on attacking actors to ensure attackers retaking their home settlement won’t trigger combat with their allies.
+*   Added new hidden property to WorkshopNPCScript OverrideBossLocRefType, which allows for dynamically changing the LocationRefType used by the NPC when SetAsBoss is called.
+*   Changed the WorkshopNPCScript.SetSynth function so that if it is used to unset someone as a synth, it uses the SetAsBoss function instead of directly changing the LocationRefType for that NPC.
+*   WorkshopParent’s WorkshopRemoveActor event now has a 3rd argument, which is a boolean telling whether the NPC was transferred or not. This will allow event handlers to react differently if the NPC was only removed because they were added to another settlement.
+*   Added V5 and V6 versions of the BarterSelect system functions in UIManager, these new versions include a new parameter: abCallerWillHandleBarterSelectLeftovers, which if true will require the caller to clean up any leftover selectors in the player or vendor’s inventory.
+*   Assault objectives will now show “Wipe Out” verbiage when there are no enemies set to be subdued.
+*   Fixed a bug with InvisibleWorkshopObject which would cause those items to become unassigned shortly after assigning them.
+*   Assault objectives will now be marked as hostile and will only show on undefeated enemies.
+*   Fixed a bug in WorkshopParentscript where settlers transferred from one settlement to another could remain in the original settlement’s faction as well.
+*   Added new event “AssaultFirstBlood” to AssaultManager which triggers when the first NPC (player side or enemy side) is downed during an assault.
+Assaults will now correctly have a map marker when the player is far from the settlement involved.
+*   Fixed a bug with the export tool that would cause items that were connected to another by WorkshopStackedItemParentKEYWORD and were disabled because their parent item was scrapped, to end up part of the export as if the player had built the items.
+*   Fixed a bug with the export tool that could cause items to incorrectly be flagged in a way that would cause the Transfer Settlements conversion tool online to not create correct results.
+*   Export tool will now correctly export non-workshop traps and chained doors within the settlement boundary. 
+
