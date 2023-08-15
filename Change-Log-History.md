@@ -715,3 +715,14 @@ Assaults will now correctly have a map marker when the player is far from the se
 *   Fixed a bug with the export tool that could cause items to incorrectly be flagged in a way that would cause the Transfer Settlements conversion tool online to not create correct results.
 *   Export tool will now correctly export non-workshop traps and chained doors within the settlement boundary. 
 
+2.3.6 (Global version 100)
+
+*   Added code to check for workshops that are set up incorrectly and adds warnings to the WorkshopFrameworkLog file if there are failures. This was done to help mod authors working on new settlement mods to be able to quickly tell if they correctly did all of the steps necessary to make a settlement fully functional.
+*   WorkshopParentScript will no longer allow settlements to register to invalid locations, which include the parent worldspace locations (Commonwealth, Far Harbor, Nukaworld), and locations that are already registered to by another settlement. 
+*   Added sanity checking to some code that could cause log spam on startup.
+*   Fixed a bug that could cause excessive persistence from the Persistence Manager.
+*   Added additional iCompareMethod to the Check utility functions: -3 will check that the tested value is anything but fValue.
+
+2.3.7 (Global version 102)
+
+*  Fixed a bug that could cause NPCs involved in the assault system to sometimes be made essential when they were meant to be killable.
