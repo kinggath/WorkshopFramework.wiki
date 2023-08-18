@@ -726,3 +726,12 @@ Assaults will now correctly have a map marker when the player is far from the se
 2.3.7 (Global version 102)
 
 *  Fixed a bug that could cause NPCs involved in the assault system to sometimes be made essential when they were meant to be killable.
+
+2.3.8 (Global version 103)
+
+*  Enemies in the Assault system that are meant to be subdued as part of the objective will no longer automatically recover from bleedout in the middle of the fight.
+*  Fixed a bug that could prevent the assault system from running install update code.
+
+2.3.9 (Global version 104)
+
+*  Enemies that are part of an assault will periodically be moved to the navmesh when loaded but out of sight from the player, this should help eliminate an issue where NPCs sometimes fall beneath the world.
