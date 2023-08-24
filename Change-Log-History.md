@@ -727,11 +727,27 @@ Assaults will now correctly have a map marker when the player is far from the se
 
 *  Fixed a bug that could cause NPCs involved in the assault system to sometimes be made essential when they were meant to be killable.
 
-2.3.8 (Global version 103)
+2.3.7a (Global version 103)
+
+*  Add mechanism for suppressing location change triggers.
+
+2.3.8 (Global version 104)
 
 *  Enemies in the Assault system that are meant to be subdued as part of the objective will no longer automatically recover from bleedout in the middle of the fight.
 *  Fixed a bug that could prevent the assault system from running install update code.
 
-2.3.9 (Global version 104)
+2.3.9 (Global version 105)
 
 *  Enemies that are part of an assault will periodically be moved to the navmesh when loaded but out of sight from the player, this should help eliminate an issue where NPCs sometimes fall beneath the world.
+
+2.3.10 (Global version 106)
+
+*  Modified assault code to allow for preventing calling of TurnSettlementAgainstPlayer (which handles things such as turret aggression). This was done so mods using the Assault system can have more control over that behavior.
+*  Added SetupOptionsV4 to AssaultManager to add new abAutoTurnTargetSettlementAgainstPlayer parameter which will allow setting an assault to not automatically modify turret behavior and other things associated with the player attacking a settlement.
+
+2.3.11 (Global version 107)
+
+*  NPCs that are part of assaults will now be moved to the nearest navmesh location at the start if they are in the loaded area.
+*  Fixed a bug with the assault system where the code to ensure enemies don’t end up stuck under the world due to being unloaded would only run on one NPC at a time, leaving it appear as a trickle of NPCs was flowing in every 30 seconds.
+*  The unused vanilla keyword WISabotageStart when added to a workshop object will now prevent WSFW’s layout system from ever scrapping that item.
+*  Codsworth and Nick Valentine will now have their WorkshopRatingPopulation av set correctly after WSFW is first loaded (or this patch for existing saves) so they can correctly function as Workshop NPCs. This is a fix for a bug in the base game.
