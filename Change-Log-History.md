@@ -751,3 +751,18 @@ Assaults will now correctly have a map marker when the player is far from the se
 *  Fixed a bug with the assault system where the code to ensure enemies don’t end up stuck under the world due to being unloaded would only run on one NPC at a time, leaving it appear as a trickle of NPCs was flowing in every 30 seconds.
 *  The unused vanilla keyword WISabotageStart when added to a workshop object will now prevent WSFW’s layout system from ever scrapping that item.
 *  Codsworth and Nick Valentine will now have their WorkshopRatingPopulation av set correctly after WSFW is first loaded (or this patch for existing saves) so they can correctly function as Workshop NPCs. This is a fix for a bug in the base game.
+
+2.3.12 (Global version 108)
+
+*  Player enemy NPCs during assaults will no longer have the barter option for the player if they are able to get close enough to activate.
+*  When the player is the defender during an assault, or the defenders are in a reinforcements phase, the fallback teleport system to prevent under the world NPCs will use the attack point rather than the defend point as the target.
+
+2.3.13 (Global version 109)
+
+*  Player soldiers in assaults will now be immune to radiation until the player reaches them or combat is triggered.
+*  Added new scripts: PreventExportingRefHolder and PreventScrappingVanillaRefHolder. Each of these is designed to be added to an object reference or form, placed in the world and point to other vanilla object refs that should be prevented from exporting or scrapping by the layout system.
+*    The benefit of these being references, as opposed to normal script properties on something like a control quest, is patch mods can be easily made for these references to remove or alter them if someone would prefer to be able to export or scrap the items in question.
+*  Used new scripts to prevent the Castle radio and Artillery plans from being scrapped or exported. This should eliminate issues where players break the Minutemen questline or create duplicates of the items by using the Layout system.
+*     Exporting them was prevented because new copies created will NOT retain the functionality of the originals and so exporting and recreating them serves no purpose other than visual - and for that it is better to use a mod that creates constructible versions of those items.
+*     Sim Settlements 2 players note that City Plans are built on top of the layout system, so this will affect you as well.
+*  Added five additional copies of the AssaultSettlement quest to ensure the system could handle a larger collection of simultaneous assaults.
