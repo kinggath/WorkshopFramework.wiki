@@ -766,3 +766,7 @@ Assaults will now correctly have a map marker when the player is far from the se
 *     Exporting them was prevented because new copies created will NOT retain the functionality of the originals and so exporting and recreating them serves no purpose other than visual - and for that it is better to use a mod that creates constructible versions of those items.
 *     Sim Settlements 2 players note that City Plans are built on top of the layout system, so this will affect you as well.
 *  Added five additional copies of the AssaultSettlement quest to ensure the system could handle a larger collection of simultaneous assaults.
+
+2.3.14 (Global version 110)
+
+*  Modified assault code meant to detect NPCs under the world to try and eliminate an issue where the NPCs would teleport back to their origin whenever the player looked away from them.
