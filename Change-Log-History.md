@@ -770,3 +770,11 @@ Assaults will now correctly have a map marker when the player is far from the se
 2.3.14 (Global version 110)
 
 *  Modified assault code meant to detect NPCs under the world to try and eliminate an issue where the NPCs would teleport back to their origin whenever the player looked away from them.
+
+2.3.15 (Global version 111)
+
+*  When using the Configure Build Limit menu, any negative numbers found will be corrected. This should ensure settlements that were not configured correctly, or had been incorrectly edited will still work as expected with the Configure Build Limit system.
+*  Added several functions/vars to MasterQuest to help prevent startup issues.
+*     bQuestStartupInProgress: Set at the top of StartQuests() and cleared at the end, used as a basic mutex lock.
+*     IsQuestStartupInProgress: function for external checks to test bQuestStartupInProgress.
+*     IsTriggerGameLoadRunning: function for external checks to test bTriggerGameLoadRunning, which has been in WSFW as a mutex lock for some time but was not checkable externally.
