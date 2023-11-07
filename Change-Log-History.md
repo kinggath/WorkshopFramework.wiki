@@ -778,3 +778,10 @@ Assaults will now correctly have a map marker when the player is far from the se
 *     bQuestStartupInProgress: Set at the top of StartQuests() and cleared at the end, used as a basic mutex lock.
 *     IsQuestStartupInProgress: function for external checks to test bQuestStartupInProgress.
 *     IsTriggerGameLoadRunning: function for external checks to test bTriggerGameLoadRunning, which has been in WSFW as a mutex lock for some time but was not checkable externally.
+
+2.3.16 (Global version 112)
+*  Assaults will now periodically check for enemies being deleted or disabled by external quests/systems. This should prevent an issue where an Assault could display a quest marker to kill a seemingly non-existent enemy.
+*  Adding the keyword VatsCCNoCloseUps to a workbench will now prevent that workshop from being registered in the Workshops array. This will allow for workshops that enable construction in an area, but don’t act as settlements or player homes.
+*  Fixed a bug during framework startup that could cause some quests to fail to start until after the player saved and reloaded.
+*  WSFW_Main will now set stage 10 once it completes initial framework startup. This will give a simple default event other mods can test for to know its safe for them to access WSFW framework quests.
+
