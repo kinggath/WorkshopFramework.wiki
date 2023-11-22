@@ -789,3 +789,6 @@ Assaults will now correctly have a map marker when the player is far from the se
 *  Workshop Framework’s fix for the production cap bug in the base game is no longer enabled by default.
 *     This is keeping in line with the goal of Workshop Framework to maintain vanilla behavior as much as possible while expanding possibilities. While we do want to fix bugs, this one isn’t an obvious or detrimental bug and so to most players it feels as if Workshop Framework is nerfing vanilla production rather than fixing an issue.
 *  Added new setting called Enable Production Fix which restores the fix.
+
+2.3.17a
+*  Fixed a bug with the Configure Build Limits tool that would cause it to set the current build limit usage to the previous maximum value.
