@@ -785,3 +785,7 @@ Assaults will now correctly have a map marker when the player is far from the se
 *  Fixed a bug during framework startup that could cause some quests to fail to start until after the player saved and reloaded.
 *  WSFW_Main will now set stage 10 once it completes initial framework startup. This will give a simple default event other mods can test for to know its safe for them to access WSFW framework quests.
 
+2.3.17 (Global version 113)
+*  Workshop Framework’s fix for the production cap bug in the base game is no longer enabled by default.
+*     This is keeping in line with the goal of Workshop Framework to maintain vanilla behavior as much as possible while expanding possibilities. While we do want to fix bugs, this one isn’t an obvious or detrimental bug and so to most players it feels as if Workshop Framework is nerfing vanilla production rather than fixing an issue.
+*  Added new setting called Enable Production Fix which restores the fix.
