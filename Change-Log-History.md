@@ -792,3 +792,7 @@ Assaults will now correctly have a map marker when the player is far from the se
 
 2.3.17a
 *  Fixed a bug with the Configure Build Limits tool that would cause it to set the current build limit usage to the previous maximum value.
+
+2.3.18
+*  [MCM] Moved the Persist Workshop Resource Objects setting to the Workshop Item Options section.
+*  Modified code that handles changing the build limit via the Manage menu on the Workshop to better handle cases where negative numbers are found.
