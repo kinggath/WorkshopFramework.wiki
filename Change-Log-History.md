@@ -796,3 +796,10 @@ Assaults will now correctly have a map marker when the player is far from the se
 2.3.18
 *  [MCM] Moved the Persist Workshop Resource Objects setting to the Workshop Item Options section.
 *  Modified code that handles changing the build limit via the Manage menu on the Workshop to better handle cases where negative numbers are found.
+
+2.3.19
+*  SelfResettingRef script now checks that the reference is still valid and if not, exits its timer loop.
+*  Added new script Thread_AddNPCToWorkshop as well as an activator using this script for using the threading engine to transfer NPCs.
+*  Fixed a bug that could sometimes cause NPCs to fail to unassign from all objects in previous settlement when transferred.
+*  Removed several debug.trace calls.
+
