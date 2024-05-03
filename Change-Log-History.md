@@ -803,3 +803,5 @@ Assaults will now correctly have a map marker when the player is far from the se
 *  Fixed a bug that could sometimes cause NPCs to fail to unassign from all objects in previous settlement when transferred.
 *  Removed several debug.trace calls.
 
+2.3.20
+*  Modified the code that detects when the player enters/exits a settlement to try and more accurately reflect when this occurs. This should cause the PlayerEnteredSettlement and PlayerExitedSettlement events to be more reliable and accurate.
