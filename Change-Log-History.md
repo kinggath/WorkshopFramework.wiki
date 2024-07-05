@@ -805,3 +805,12 @@ Assaults will now correctly have a map marker when the player is far from the se
 
 2.3.20
 *  Modified the code that detects when the player enters/exits a settlement to try and more accurately reflect when this occurs. This should cause the PlayerEnteredSettlement and PlayerExitedSettlement events to be more reliable and accurate.
+
+2.4.0
+*  Added a sanity check to SettlementLayoutManager to greatly reduce log spam.
+*  Further modified enter/exit settlement code to improve detection.
+*  Modified persistence system to ensure it does not persist dead actors.
+
+2.4.1
+*  Modifying the build limit of a settlement will now repair a situation in some saves where the current values are negative, which can cause the build limit to mark permanently full.
+*  Fixed a bug with the object placement system that could cause it to apply negative build limit.
