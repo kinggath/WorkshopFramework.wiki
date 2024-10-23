@@ -814,3 +814,7 @@ Assaults will now correctly have a map marker when the player is far from the se
 2.4.1
 *  Modifying the build limit of a settlement will now repair a situation in some saves where the current values are negative, which can cause the build limit to mark permanently full.
 *  Fixed a bug with the object placement system that could cause it to apply negative build limit.
+
+2.4.3 (2.4.2 was skipped externally)
+*  Fixed a bug that could cause many scrapped workshop objects to remain persisted.
+*  Fixed a bug with the Door Management system that would prevent it from closing doors under most circumstances.
