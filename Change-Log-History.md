@@ -818,3 +818,6 @@ Assaults will now correctly have a map marker when the player is far from the se
 2.4.3 (2.4.2 was skipped externally)
 *  Fixed a bug that could cause many scrapped workshop objects to remain persisted.
 *  Fixed a bug with the Door Management system that would prevent it from closing doors under most circumstances.
+
+2.4.4
+*  Modified layout code to fix an issue with restoring extra data mods store in layouts.
