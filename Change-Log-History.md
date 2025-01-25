@@ -821,3 +821,6 @@ Assaults will now correctly have a map marker when the player is far from the se
 
 2.4.4
 *  Modified layout code to fix an issue with restoring extra data mods store in layouts.
+
+2.4.5
+*  Modified layout code further to better handle layout recreation.
