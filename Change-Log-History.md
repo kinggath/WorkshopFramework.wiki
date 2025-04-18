@@ -824,3 +824,6 @@ Assaults will now correctly have a map marker when the player is far from the se
 
 2.4.5
 *  Modified layout code further to better handle layout recreation.
+
+2.4.6
+*  Improved DisplayRack script to prevent a race condition and to handle object reference inventory items.
