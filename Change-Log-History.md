@@ -827,3 +827,9 @@ Assaults will now correctly have a map marker when the player is far from the se
 
 2.4.6
 *  Improved DisplayRack script to prevent a race condition and to handle object reference inventory items.
+
+2.4.7
+*  Added a new option to Assault Settlement called bAutoAttemptToPreventEnemiesUnderTheWorld. Mod authors can set this to false on their assaults at runtime to turn off the behavior where the system will try and put NPCs out of the player’s line of sight and close to the starting point back at the starting point periodically.
+*  Updated the export confirmation to show an updated tinyurl link for teaching users how to turn on Papyrus Debug logging.
+*  A debug message will now be added to the WorkshopFrameworkLog.0.log file if a settlement is unable to register due to the save file having 128 entries in the workshops array already.
+
