@@ -833,3 +833,7 @@ Assaults will now correctly have a map marker when the player is far from the se
 *  Updated the export confirmation to show an updated tinyurl link for teaching users how to turn on Papyrus Debug logging.
 *  A debug message will now be added to the WorkshopFrameworkLog.0.log file if a settlement is unable to register due to the save file having 128 entries in the workshops array already.
 
+2.4.8
+*  Added API functions RegisterWorkshopMenu and UnregisterWorkshopMenu to make it easier to dynamically register menus with Workshop Framework without making it a dependency.
+*  Fixed a bug in the AssaultSettlement function that could prevent it from correctly killing off excess remaining spawned defenders after the assault had completed.
+
