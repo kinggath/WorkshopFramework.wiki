@@ -837,3 +837,11 @@ Assaults will now correctly have a map marker when the player is far from the se
 *  Added API functions RegisterWorkshopMenu and UnregisterWorkshopMenu to make it easier to dynamically register menus with Workshop Framework without making it a dependency.
 *  Fixed a bug in the AssaultSettlement function that could prevent it from correctly killing off excess remaining spawned defenders after the assault had completed.
 
+2.4.9
+* Modified HUDFrameworkManager startup to ensure its own framework for progress meters is registered correctly.
+* Fixed a bug that could prevent layouts from scrapping turrets that were part of the settlement originally.
+* Added functions to MainQuest to get the tracked current settlement and location the player is in.
+* [Nextgen F4SE Users] DLL has been updated and the automatic power grid fix will now function correctly on this build as well. PowerGridTools dll is no longer needed as the functionality has been rolled into WSFWIdentifier.dll. (thanks cdante!)
+* Thread runners will now have their counters synced with the actual number of remaining threads on game load.
+
+
