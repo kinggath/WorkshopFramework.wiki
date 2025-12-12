@@ -844,4 +844,9 @@ Assaults will now correctly have a map marker when the player is far from the se
 * [Nextgen F4SE Users] DLL has been updated and the automatic power grid fix will now function correctly on this build as well. PowerGridTools dll is no longer needed as the functionality has been rolled into WSFWIdentifier.dll. (thanks cdante!)
 * Thread runners will now have their counters synced with the actual number of remaining threads on game load.
 
+2.4.10
+* Set version check for F4SEManager to Fallout 4’s 1.10.984 build, which is the last version of F4SE workshop framework correctly supports.
+--- Old-Gen Replacers now set version check to Fallout 4’s 1.10.163 build.
+* Removed WSFW_Indentifier.dll temporarily from main build (it is still in the Old-Gen Replacers build) to eliminate errors players are experiencing from mod managers caused by this incompatible version.
+--- This will be restored once Bethesda has completed regular updates to Fallout 4 and we’re able to create a stable update to WSFW_Identifier.dll.
 
