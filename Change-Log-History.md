@@ -850,3 +850,10 @@ Assaults will now correctly have a map marker when the player is far from the se
 * Removed WSFW_Indentifier.dll temporarily from main build (it is still in the Old-Gen Replacers build) to eliminate errors players are experiencing from mod managers caused by this incompatible version.
 --- This will be restored once Bethesda has completed regular updates to Fallout 4 and we’re able to create a stable update to WSFW_Identifier.dll.
 
+2.4.11
+* Added new hidden property to WorkshopScript: bSetNewSettlerFlagOnNewlySpawnedResidents.
+--- This defaults to true, but when set to false will skip setting the bNewSettler status on newly spawned settlers. This flag controls whether the settler will try and force greet the player the first time the player nears them. This was added to help mods adding new settlers that don’t have the necessary dialog to handle the greeting conversation to still work correctly.
+* Added CreateWorkshopNPCV2, SpawnWorkshopNPCV2, and CreateSettlerV2 functions, these each mirror the base function, but add a new parameter: aiFlagAsNewSettler.
+--- This new parameter accepts 3 values: -1 means to use the bSetNewSettlerFlagOnNewlySpawnedResidents value on the settlement the NPC is being spawned to decide whether or not to flag the NPC as a new settler, 0 means to not flag this NPC as a new settler, 1 means to flag this NPC as a new settler.
+* Added iUseNewSettlerFlag property to the FactionControl struct. When set to 1 or 0, this will set bSetNewSettlerFlagOnNewlySpawnedResidents to match on any settlement that that Faction Control Data is set as the owning faction of a settlement via the CaptureSettlement function. 
+* Fixed a bug with the layout system that would prevent it from recreating base game scrapped items that the specific layout had requested.
