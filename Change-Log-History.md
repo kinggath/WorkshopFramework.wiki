@@ -857,3 +857,6 @@ Assaults will now correctly have a map marker when the player is far from the se
 --- This new parameter accepts 3 values: -1 means to use the bSetNewSettlerFlagOnNewlySpawnedResidents value on the settlement the NPC is being spawned to decide whether or not to flag the NPC as a new settler, 0 means to not flag this NPC as a new settler, 1 means to flag this NPC as a new settler.
 * Added iUseNewSettlerFlag property to the FactionControl struct. When set to 1 or 0, this will set bSetNewSettlerFlagOnNewlySpawnedResidents to match on any settlement that that Faction Control Data is set as the owning faction of a settlement via the CaptureSettlement function. 
 * Fixed a bug with the layout system that would prevent it from recreating base game scrapped items that the specific layout had requested.
+
+2.4.12
+* Added WSFW_WasInWorkshopNPCFaction. This is used by the Assault system to track which NPCs actually need to be added/removed to that faction during temporary faction changes to manage hostility during assaults.
