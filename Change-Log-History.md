@@ -4,6 +4,7 @@
 * Added RegisterWorkshopMenu and UnregisterWorkshopMenu to WorkshopMenuManager. 
 *** These are the same as the WSFW_API equivalents with the goal of making it easier for soft dependencies to use the system.
 * Workshop Framework’s F4SE DLL is now available for the most up to date version of Fallout 4. This will restore the settlement layout export and automatic power grid corruption fix to F4SE users.
+
 2.4.12
 * Added WSFW_WasInWorkshopNPCFaction. This is used by the Assault system to track which NPCs actually need to be added/removed to that faction during temporary faction changes to manage hostility during assaults.
 
@@ -165,7 +166,7 @@
 Assaults will now correctly have a map marker when the player is far from the settlement involved.
 *   Fixed a bug with the export tool that would cause items that were connected to another by WorkshopStackedItemParentKEYWORD and were disabled because their parent item was scrapped, to end up part of the export as if the player had built the items.
 *   Fixed a bug with the export tool that could cause items to incorrectly be flagged in a way that would cause the Transfer Settlements conversion tool online to not create correct results.
-*   Export tool will now correctly export non-workshop traps and chained doors within the settlement boundary. 
+*   Export tool will now correctly export non-workshop traps and chained doors within the settlement boundary.
 
 2.3.4 (Global version 63)
 
@@ -177,7 +178,6 @@ Assaults will now correctly have a map marker when the player is far from the se
 *   Defending NPCs during an assault should now keep their weapons out and act alert as soon as the attackers start moving, rather than waiting for them to be engaged.
 *   Added new function to UtilityFunctions script: Safe_RemoveItem. This functions identically to the base function RemoveItem, except that when transferring items to another container it will safely handle the fact that AddItem only works with up to 65535 items at a time and so will transfer them in chunks of 65535.
 *   Added new function to UtilityFunctions script: Safe_RemoveAllItems. This functions similarly to the base function RemoveAllItems, except that it uses Safe_RemoveItem to move each item in lots of 65535 to avoid surplus of a particular item over 65535 from being lost.
-
 
 2.3.3 (Global version 62)
 
@@ -303,13 +303,11 @@ Assaults will now correctly have a map marker when the player is far from the se
 *   Added function FauxPowerWorkshopItem to WorkshopFunctions utility script which will make workshop object self-powered.
 *   Added an MCM hotkey option to start workshop mode. Unlike the vanilla game’s button to start the workshop, you won’t have to hold down the button, just press it once.
 
-
 2.0.21 (global version 50)
 
 *   Added boolean to the RecalculateWorkshopResources function to prevent it from running again while a previous call was running.
 *   RecalculateWorkshopResources function will now reset the WorkshopItemKeyword link for all settlers. This will fix an issue that can occur with Provisioners or radiant kidnapped settlers where they end up not counting towards the population any longer and can become unassigned from their beds or other work objects.
 *   Fixed a vanilla bug that would prevent turning off a Settlement Recruitment Beacon from actually changing the transmission of the radio signal.
-
 
 2.0.20 (global version 49)
 
@@ -319,7 +317,6 @@ Assaults will now correctly have a map marker when the player is far from the se
 *   Fixed a bug that would cause settlement vendor injection through Workshop Framework to not correctly reset every 48 hours alongside the default vendor wares.
 *   Added new script to library called SimpleInjectionManager. This can be used to inject items from a formlist into a leveled item.
 
-
 2.0.19 (Global version 48)
 
 *   Added new Remote Settlement Recovery tool to the WSFW holotape and the MCM menu. This adds a menu for remotely affecting settlements in various ways. *     Currently includes:
@@ -328,11 +325,9 @@ Assaults will now correctly have a map marker when the player is far from the se
 - [F4SE Users] Repair Power Grid: This will attempt to scan and repair the power grid.
 - [F4SE Users] Destroy Power Grid: This will destroy the power grid. This is meant as an emergency tool if the repair fails. After destroying the grid, players will need to manually rewire and pick up/place down powered items to restore a working grid.
 
-
 2.0.18a (global version 47)
 
 *   Some calculations will now be bypassed for settlements with the WorkshopHideHappinessBarAV set, which is used to mark player home workshops (mods that convert these to normal settlements will already have removed this value, thus ignoring this change). This will save a bit of processing time on those settlements from daily update scripts.
-
 
 2.0.18 (Global version 46)
 
@@ -359,7 +354,6 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   MCM and the Workshop Framework Controls holotape now have an option to disable auto-showing invisible objects.
 *   Fixed a bug that could cause settlement layouts placement and exporting to stop working after several exports were done in a single save.
 
-
 2.0.16  (global version 44)
 
 *   NPCs that are completely removed as settlers should no longer be flagged as part of that settlement’s faction. This should prevent an issue where NPCs that turn on the player, such as some main quest companions, will no longer aggro the entire settlement - so long as the NPC is correctly removed from the settlement first.
@@ -367,8 +361,6 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   WorkshopParent will no longer overwrite the myMapMarker property on workshop’s if the game failed to find the map marker.
 *   Updated FetchLocationData quests, which were used for some API functions, to use the StoryEventQuest management system that was added several patches ago.
 *   Added new API function: GetLocationCenter which accepts a location, and an optional boolean to accept the map marker if the location center could not be found. This will return the reference for a location with the LocationCenterMarker RefType.
-
-
 
 2.0.15  (global version 43)
 
@@ -378,13 +370,11 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Fixed a bug when using UIManager’s barter menu system with object references.
 *   UIManager’s message and barter menu functions now have an extra parameter available, by using the new V2 or V3 versions of those functions, which will make UIManager hold the call to the function in a loop if another call is still being resolved. This acts as a sort of virtual queue so multiple requests can be made to the system before the previous one has finished, it will simply wait until the previous call is finished before presenting the menu to the player.
 
-
 2.0.14  (global version 42)
 
 *   Altered UtilityFunctions.Mod to use the % operator.
 *   Added HexDigit and IntToHex functions to UtilityFunctions script. 
 *   On load of this patch, all vendor container arrays will be cleaned up of duplicates that may have been created for some players due to a bug in Sim Settlements 2.
-
 
 2.0.13  (global version 41)
 
@@ -499,7 +489,7 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   NPCManager.CreateNPC will now automatically spawn at the spawn point if the workshop is sent as the akSpawnAtRef argument.
 *   WorkshopAddActor event will now fire for all newly added NPCs to a settlement. Previously it would only fire for unique NPCs.
 *   Fixed a bug that would prevent the game from correctly auto-assigning an NPC to their max amount of food/defense worth of objects.
-*   Fixed a bug where after an NPC that was a farmer or guard is unassigned to those objects they will always require manual individual assignment to each of those objects if attempting to reassign them to that object type later. 
+*   Fixed a bug where after an NPC that was a farmer or guard is unassigned to those objects they will always require manual individual assignment to each of those objects if attempting to reassign them to that object type later.
 
 2.0.2 (global version 31)
 
@@ -866,4 +856,3 @@ Added RestartTimer functionality to the task system, this can also be used to ch
 *   Fixed an issue where assigning an NPC to a vanilla crop would fail to assign them to additional crops forcing you to assign each crop one at a time.
 *   Fixed an issue that could prevent items from being consumed which would negatively affect happiness.
 *   Put in a temporary fix to allow the mod Unique NPCs to work. Will add a better method for a mod like it to be injected in the future.
-
