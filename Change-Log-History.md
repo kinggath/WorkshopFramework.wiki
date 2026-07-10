@@ -860,3 +860,10 @@ Assaults will now correctly have a map marker when the player is far from the se
 
 2.4.12
 * Added WSFW_WasInWorkshopNPCFaction. This is used by the Assault system to track which NPCs actually need to be added/removed to that faction during temporary faction changes to manage hostility during assaults.
+
+2.5.0
+* Assault system will now try to move NPCs to correct location, even if they were unloaded when the assault started.
+* Fixed a bug in the Assault system that would prevent NPCs stuck under the world or too far to path to their target from ever being moved to their correct starting point.
+* Added RegisterWorkshopMenu and UnregisterWorkshopMenu to WorkshopMenuManager. 
+*** These are the same as the WSFW_API equivalents with the goal of making it easier for soft dependencies to use the system.
+* Workshop Framework’s F4SE DLL is now available for the most up to date version of Fallout 4. This will restore the settlement layout export and automatic power grid corruption fix to F4SE users.
