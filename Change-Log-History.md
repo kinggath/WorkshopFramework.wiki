@@ -7,6 +7,7 @@
 
 | Series | Starts with | Jump |
 |:--|:--|:--|
+| **2.6.x** | `2.6.0` | [View releases](#26-series) |
 | **2.5.x** | `2.5.0` | [View releases](#25-series) |
 | **2.4.x** | `2.4.12` | [View releases](#24-series) |
 | **2.3.x** | `2.3.20` | [View releases](#23-series) |
@@ -16,6 +17,28 @@
 | **1.2.x** | `1.2.0d` | [View releases](#12-series) |
 | **1.1.x** | `1.1.11` | [View releases](#11-series) |
 | **1.0.x** | `1.0.8` | [View releases](#10-series) |
+
+---
+
+## 2.6 series
+
+### 2.6.0 (Global version 133)
+
+* Fixed Workshop Framework HUD progress meters sometimes overlapping when meters were removed and new meters were displayed. 
+* Reappearing HUD progress meters now cancel pending fade-outs without creating duplicates.
+* Fixed a bug with HUD progress meters where new meters could enter from the wrong side of the stack.
+* Modified the “Workshop Scripts Overwritten” check to try and avoid false positives.
+* Reworked settlement layout threading so interrupted or dropped worker calls can be detected and retried instead of leaving layout construction permanently stuck.
+* Fixed a bug that could prevent a settlement layout from being registered when the workshop’s layout data had not yet been initialized.
+* Improved assault combatant positioning to reduce soldiers appearing in front of the player, falling from the sky, or being injured while moved into position.
+* Assault combatants are now temporarily protected while being repositioned.
+* Improved assault recovery so combatants who successfully reach the loaded area or enter combat are not repeatedly teleported.
+* Assault reinforcement locations that successfully deliver combatants can now be reused when later reinforcements fail to reach the battlefield.
+* Stuck combatants will now be given additional time to reach the battlefield while the player remains in combat.
+* Fixed a bug that could cause assault and raid combatants to remain permanently persistent after being killed.
+    * Added a one-time cleanup for existing saves to release dead actors left in aliases by previously completed assaults.
+
+
 
 ---
 
