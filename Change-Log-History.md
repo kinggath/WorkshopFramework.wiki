@@ -22,6 +22,19 @@
 
 ## 2.6 series
 
+### 2.6.1 (Global version 134)
+
+* Improved workshop script replacement detection.
+* Added a Tools holotape diagnostic for the four workshop replacement scripts.
+* Fixed assault cleanup attempting to clear non-optional aliases.
+* Refined settlement layout worker execution and cleanup handling to ensure dropped or redundant responses cannot result in layout construction remaining permanently stuck.
+* Fixed a potential HUD crash when a progress bar update arrives before the bar has finished loading.
+* Improved settlement layout construction to recover when the game drops a placement request, worker thread, or completion callback.
+* Added automatic retries when an object fails to spawn during layout construction.
+* Improved settlement cleanup handling to prevent multiple large cleanup operations from overwhelming the scripting system.
+* Added additional logging to identify specific objects or construction jobs that fail during settlement layout building.
+
+
 ### 2.6.0 (Global version 133)
 
 * Fixed Workshop Framework HUD progress meters sometimes overlapping when meters were removed and new meters were displayed. 
