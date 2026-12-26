@@ -22,6 +22,13 @@
 
 ## 2.6 series
 
+### 2.6.2 (Global version 135)
+
+* Fixed surviving defenders sometimes becoming unavailable for trading after an assault.
+* Fixed a thread-runner race that could leave queued settlement jobs waiting until the next game load.
+* Added an ignored bed count to settlements so mods can keep beds out of the bed cap, missing beds, and happiness.
+
+
 ### 2.6.1 (Global version 134)
 
 * Improved workshop script replacement detection.
